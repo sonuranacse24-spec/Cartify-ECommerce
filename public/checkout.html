@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout & Shopping Cart | Cartify Handicrafts</title>
+  <meta name="description" content="Complete your handcrafted Cartify order with saved delivery addresses, gift wrap personalization, coupon discounts, and secure checkout." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="cartify-navbar"></div>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mb-8">
+      <p class="text-xs uppercase tracking-[0.2em] font-semibold text-clay-700 dark:text-amber-400">Secure Order</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-1">Cart & Checkout</h1>
+    </div>
+
+    <div id="checkout-content" class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Cart items + Gift notes + Address selection -->
+      <div class="lg:col-span-7 space-y-6">
+        <section class="card p-6">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white mb-4">1. Review Items & Gift Notes</h2>
+          <div id="checkout-cart-items" class="space-y-4"></div>
+        </section>
+
+        <section class="card p-6 space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white">2. Delivery Address</h2>
+            <a href="/account.html#addresses" class="text-xs font-semibold text-clay-700 dark:text-amber-400 hover:underline">Manage All Addresses →</a>
+          </div>
+          <div id="checkout-auth-notice" class="hidden rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-4 text-sm">
+            Please <a href="/account.html?redirect=/checkout.html" class="font-bold underline text-clay-800 dark:text-amber-300">sign in or create an account</a> to pick from saved addresses and place your order. Your cart items are safely preserved!
+          </div>
+          <div id="checkout-addresses" class="space-y-3"></div>
+          <button type="button" id="toggle-new-addr-btn" class="hidden btn-secondary text-xs">+ Add New Delivery Address</button>
+
+          <form id="inline-addr-form" class="hidden grid sm:grid-cols-2 gap-3 pt-3 border-t border-stone-200 dark:border-stone-800">
+            <input name="label" placeholder="Label (Home, Office, Friend)" value="Home" class="input-field" required />
+            <input name="recipient_name" placeholder="Recipient Full Name" class="input-field" required />
+            <input name="contact_no" placeholder="10-digit Mobile No." maxlength="10" inputmode="numeric" pattern="\d{10}" class="input-field" required />
+            <input name="pincode" placeholder="PIN Code (6 digits)" maxlength="6" inputmode="numeric" class="input-field" required />
+            <input name="line1" placeholder="House / Flat / Street Address" class="input-field sm:col-span-2" required />
+            <input name="line2" placeholder="Area / Landmark (Optional)" class="input-field sm:col-span-2" />
+            <input name="city" placeholder="City" class="input-field" required />
+            <input name="state" placeholder="State" class="input-field" required />
+            <div class="sm:col-span-2 flex gap-2">
+              <button type="submit" class="btn-primary text-xs py-2">Save & Select Address</button>
+              <button type="button" id="cancel-new-addr-btn" class="btn-secondary text-xs py-2">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card p-6 space-y-4">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white">3. Overall Gift Note & Payment</h2>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Order-Level Gift / Delivery Note (Optional)</label>
+            <textarea id="order-gift-note" rows="2" maxlength="400" placeholder="Add a celebratory message, birthday wish, or delivery instruction…" class="input-field"></textarea>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3 pt-1">
+            <label class="card p-3.5 flex items-center gap-2.5 cursor-pointer border-2 border-stone-200 dark:border-stone-700 has-[:checked]:border-clay-700 dark:has-[:checked]:border-amber-500">
+              <input type="radio" name="payment_method" value="COD" checked class="accent-clay-700 dark:accent-amber-500" />
+              <span class="text-sm font-semibold">Cash on Delivery</span>
+            </label>
+            <label class="card p-3.5 flex items-center gap-2.5 cursor-pointer border-2 border-stone-200 dark:border-stone-700 has-[:checked]:border-clay-700 dark:has-[:checked]:border-amber-500">
+              <input type="radio" name="payment_method" value="UPI" class="accent-clay-700 dark:accent-amber-500" />
+              <span class="text-sm font-semibold">UPI (Demo)</span>
+            </label>
+            <label class="card p-3.5 flex items-center gap-2.5 cursor-pointer border-2 border-stone-200 dark:border-stone-700 has-[:checked]:border-clay-700 dark:has-[:checked]:border-amber-500">
+              <input type="radio" name="payment_method" value="Card" class="accent-clay-700 dark:accent-amber-500" />
+              <span class="text-sm font-semibold">Card (Demo)</span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Order Summary & Coupon -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-28 card p-6 space-y-5">
+        <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white">Order Summary</h2>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-stone-500">Have a discount code?</label>
+          <div class="flex gap-2">
+            <input type="text" id="coupon-input" placeholder="e.g. CRAFT15" class="input-field uppercase font-mono text-sm" />
+            <button type="button" id="apply-coupon-btn" class="btn-secondary shrink-0 text-sm">Apply</button>
+          </div>
+          <p id="coupon-msg" class="text-xs"></p>
+        </div>
+
+        <div class="space-y-2.5 text-sm border-t border-stone-200 dark:border-stone-800 pt-4">
+          <div class="flex justify-between text-stone-600 dark:text-stone-400"><span>Items Subtotal</span><span id="sum-subtotal" class="font-medium text-stone-900 dark:text-stone-100">₹0</span></div>
+          <div id="sum-discount-row" class="hidden flex justify-between text-emerald-700 dark:text-emerald-400"><span>Discount (<span id="sum-discount-code"></span>)</span><span id="sum-discount">−₹0</span></div>
+          <div id="sum-gift-row" class="hidden flex justify-between text-stone-600 dark:text-stone-400"><span>Gift Wrapping</span><span id="sum-gift" class="font-medium text-stone-900 dark:text-stone-100">₹0</span></div>
+          <div class="flex justify-between text-stone-600 dark:text-stone-400"><span>Shipping</span><span id="sum-shipping" class="font-medium">Free</span></div>
+          <div class="flex justify-between text-lg font-bold text-stone-900 dark:text-white pt-3 border-t border-stone-200 dark:border-stone-800">
+            <span>Total Payable</span><span id="sum-total">₹0</span>
+          </div>
+        </div>
+
+        <button type="button" id="place-order-btn" class="btn-primary w-full py-3.5 text-base">Place Order Now</button>
+        <p class="text-[11px] text-center text-stone-500">Easy self-service cancellation available before dispatch in Order History.</p>
+      </aside>
+    </div>
+
+    <!-- Order Success State -->
+    <div id="order-success" class="hidden max-w-2xl mx-auto card p-8 sm:p-12 text-center space-y-5 animate-pop-in">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 mx-auto flex items-center justify-center text-3xl">✓</div>
+      <h2 class="font-serif text-3xl font-bold text-stone-900 dark:text-white">Thank You! Your Craft Order is Confirmed</h2>
+      <p class="text-stone-600 dark:text-stone-300">Order Reference: <strong id="success-order-num" class="font-mono text-clay-700 dark:text-amber-400"></strong></p>
+      <p class="text-sm text-stone-500">Total Amount: <strong id="success-order-total"></strong>. Our artisan partners are preparing your package with care.</p>
+      <div class="flex flex-wrap justify-center gap-3 pt-3">
+        <a href="/account.html#orders" class="btn-primary">View Order History</a>
+        <a href="/" class="btn-secondary">Continue Shopping</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="cartify-footer"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    (function () {
+      let addresses = [];
+      let selectedAddressId = null;
+      let appliedCoupon = null;
+
+      const cartEl = document.getElementById('checkout-cart-items');
+      const addrEl = document.getElementById('checkout-addresses');
+      const authNotice = document.getElementById('checkout-auth-notice');
+      const addAddrBtn = document.getElementById('toggle-new-addr-btn');
+      const inlineForm = document.getElementById('inline-addr-form');
+
+      function renderCart() {
+        const items = Cartify.state.cart || [];
+        if (!items.length) {
+          cartEl.innerHTML = `<div class="text-center py-8 text-stone-500">Your cart is empty. <a href="/" class="font-semibold text-clay-700 dark:text-amber-400 underline">Browse crafts →</a></div>`;
+          updateTotals();
+          return;
+        }
+        cartEl.innerHTML = items
+          .map(
+            (it) => `
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 p-4 space-y-3">
+            <div class="flex gap-3.5 items-start">
+              <img src="${Cartify.escapeHtml(it.image_url)}" alt="${Cartify.escapeHtml(it.name)}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between gap-2">
+                  <a href="/product.html?slug=${encodeURIComponent(it.slug || '')}" class="font-semibold text-stone-900 dark:text-white hover:text-clay-700 truncate">${Cartify.escapeHtml(it.name)}</a>
+                  <button type="button" data-ck-rm="${Cartify.escapeHtml(it.id)}" class="text-xs text-red-500 hover:underline shrink-0">Remove</button>
+                </div>
+                <p class="text-xs text-stone-500 mt-0.5">${Cartify.formatINR(it.price)} each</p>
+                <div class="flex items-center justify-between mt-2">
+                  <div class="inline-flex items-center rounded-full border border-stone-300 dark:border-stone-700 overflow-hidden">
+                    <button type="button" data-ck-dec="${Cartify.escapeHtml(it.id)}" class="px-2.5 py-0.5 hover:bg-stone-100 dark:hover:bg-stone-800">−</button>
+                    <span class="px-2.5 text-xs font-bold">${it.quantity}</span>
+                    <button type="button" data-ck-inc="${Cartify.escapeHtml(it.id)}" class="px-2.5 py-0.5 hover:bg-stone-100 dark:hover:bg-stone-800">+</button>
+                  </div>
+                  <span class="font-bold text-stone-900 dark:text-white">${Cartify.formatINR(it.price * it.quantity)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5 pt-2 border-t border-stone-100 dark:border-stone-800">
+              <label class="sm:col-span-2 flex items-center gap-2 text-xs cursor-pointer">
+                <input type="checkbox" data-ck-wrap="${Cartify.escapeHtml(it.id)}" ${it.gift_wrap ? 'checked' : ''} class="accent-clay-700" />
+                <span>🎁 Gift Wrap & Card (+₹99/unit)</span>
+              </label>
+              <input type="text" data-ck-gmsg="${Cartify.escapeHtml(it.id)}" value="${Cartify.escapeHtml(it.gift_message || '')}" placeholder="Gift card message (optional)" class="input-field py-1.5 text-xs" />
+              <input type="text" data-ck-pnote="${Cartify.escapeHtml(it.id)}" value="${Cartify.escapeHtml(it.personalization_note || '')}" placeholder="Personalization note (optional)" class="input-field py-1.5 text-xs" />
+            </div>
+          </div>`
+          )
+          .join('');
+
+        cartEl.querySelectorAll('[data-ck-rm]').forEach((b) =>
+          b.addEventListener('click', () => Cartify.removeCartItem(b.dataset.ckRm))
+        );
+        cartEl.querySelectorAll('[data-ck-dec]').forEach((b) =>
+          b.addEventListener('click', () => {
+            const it = Cartify.state.cart.find((i) => String(i.id) === b.dataset.ckDec);
+            if (!it) return;
+            if (it.quantity <= 1) Cartify.removeCartItem(it.id);
+            else Cartify.updateCartItem(it.id, { quantity: it.quantity - 1 });
+          })
+        );
+        cartEl.querySelectorAll('[data-ck-inc]').forEach((b) =>
+          b.addEventListener('click', () => {
+            const it = Cartify.state.cart.find((i) => String(i.id) === b.dataset.ckInc);
+            if (!it) return;
+            Cartify.updateCartItem(it.id, { quantity: it.quantity + 1 });
+          })
+        );
+        cartEl.querySelectorAll('[data-ck-wrap]').forEach((cb) =>
+          cb.addEventListener('change', () => Cartify.updateCartItem(cb.dataset.ckWrap, { gift_wrap: cb.checked ? 1 : 0, is_gift: cb.checked ? 1 : 0 }))
+        );
+        cartEl.querySelectorAll('[data-ck-gmsg]').forEach((inp) =>
+          inp.addEventListener('change', () => Cartify.updateCartItem(inp.dataset.ckGmsg, { gift_message: inp.value, is_gift: inp.value.trim() ? 1 : 0 }))
+        );
+        cartEl.querySelectorAll('[data-ck-pnote]').forEach((inp) =>
+          inp.addEventListener('change', () => Cartify.updateCartItem(inp.dataset.ckPnote, { personalization_note: inp.value }))
+        );
+        updateTotals();
+      }
+
+      async function loadAddresses() {
+        if (!Cartify.state.user) {
+          authNotice.classList.remove('hidden');
+          addAddrBtn.classList.add('hidden');
+          addrEl.innerHTML = '';
+          return;
+        }
+        authNotice.classList.add('hidden');
+        addAddrBtn.classList.remove('hidden');
+        const res = await Cartify.api('/api/addresses');
+        addresses = res.addresses || [];
+        if (addresses.length && !selectedAddressId) {
+          const def = addresses.find((a) => a.is_default) || addresses[0];
+          selectedAddressId = def.id;
+        }
+        if (!addresses.length) {
+          addrEl.innerHTML = `<p class="text-sm text-stone-500">No saved delivery addresses yet. Add one below!</p>`;
+          inlineForm.classList.remove('hidden');
+          return;
+        }
+        addrEl.innerHTML = addresses
+          .map(
+            (a) => `
+          <label class="flex items-start gap-3 p-4 rounded-2xl border-2 cursor-pointer transition ${
+            selectedAddressId === a.id
+              ? 'border-clay-700 dark:border-amber-500 bg-clay-50/50 dark:bg-amber-950/20'
+              : 'border-stone-200 dark:border-stone-800 hover:border-stone-300'
+          }">
+            <input type="radio" name="selected_address" value="${a.id}" ${selectedAddressId === a.id ? 'checked' : ''} class="mt-1 accent-clay-700 dark:accent-amber-500" />
+            <div class="text-sm flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-stone-900 dark:text-white">${Cartify.escapeHtml(a.recipient_name)}</span>
+                <span class="badge bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-[10px]">${Cartify.escapeHtml(a.label)}</span>
+                ${a.is_default ? `<span class="badge bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px]">Default</span>` : ''}
+              </div>
+              <p class="text-stone-600 dark:text-stone-400 mt-0.5">${Cartify.escapeHtml(a.line1)}${a.line2 ? ', ' + Cartify.escapeHtml(a.line2) : ''}, ${Cartify.escapeHtml(a.city)}, ${Cartify.escapeHtml(a.state)} - ${Cartify.escapeHtml(a.pincode)}</p>
+              <p class="text-xs text-stone-500 mt-0.5">Phone: ${Cartify.escapeHtml(a.contact_no)}</p>
+            </div>
+          </label>`
+          )
+          .join('');
+        addrEl.querySelectorAll('input[name="selected_address"]').forEach((r) =>
+          r.addEventListener('change', () => {
+            selectedAddressId = Number(r.value);
+            loadAddresses();
+          })
+        );
+      }
+
+      function updateTotals() {
+        const totals = Cartify.getCartTotals();
+        const discountAmt = appliedCoupon ? Math.min(appliedCoupon.discountAmount, totals.subtotal) : 0;
+        const afterDisc = Math.max(0, totals.subtotal - discountAmt);
+        const shipping = totals.subtotal === 0 ? 0 : afterDisc >= 1499 ? 0 : 79;
+        const grand = afterDisc + totals.giftWrapFee + shipping;
+
+        document.getElementById('sum-subtotal').textContent = Cartify.formatINR(totals.subtotal);
+        const dRow = document.getElementById('sum-discount-row');
+        if (discountAmt > 0 && appliedCoupon) {
+          dRow.classList.remove('hidden');
+          document.getElementById('sum-discount-code').textContent = appliedCoupon.code;
+          document.getElementById('sum-discount').textContent = `−${Cartify.formatINR(discountAmt)}`;
+        } else {
+          dRow.classList.add('hidden');
+        }
+        const gRow = document.getElementById('sum-gift-row');
+        if (totals.giftWrapFee > 0) {
+          gRow.classList.remove('hidden');
+          document.getElementById('sum-gift').textContent = Cartify.formatINR(totals.giftWrapFee);
+        } else {
+          gRow.classList.add('hidden');
+        }
+        document.getElementById('sum-shipping').textContent = shipping === 0 ? 'Free' : Cartify.formatINR(shipping);
+        document.getElementById('sum-total').textContent = Cartify.formatINR(grand);
+      }
+
+      document.getElementById('apply-coupon-btn').addEventListener('click', async () => {
+        const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+        const msgEl = document.getElementById('coupon-msg');
+        const { subtotal } = Cartify.getCartTotals();
+        if (!code) return;
+        try {
+          const res = await Cartify.api('/api/discounts/validate', {
+            method: 'POST',
+            body: JSON.stringify({ code, subtotal }),
+          });
+          appliedCoupon = res;
+          msgEl.className = 'text-xs text-emerald-700 dark:text-emerald-400 font-medium';
+          msgEl.textContent = `Applied ${res.code}! Saved ${Cartify.formatINR(res.discountAmount)}.`;
+          updateTotals();
+        } catch (err) {
+          appliedCoupon = null;
+          msgEl.className = 'text-xs text-red-600 font-medium';
+          msgEl.textContent = err.message;
+          updateTotals();
+        }
+      });
+
+      addAddrBtn.addEventListener('click', () => inlineForm.classList.toggle('hidden'));
+      document.getElementById('cancel-new-addr-btn').addEventListener('click', () => inlineForm.classList.add('hidden'));
+
+      inlineForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = Object.fromEntries(new FormData(inlineForm).entries());
+        payload.is_default = true;
+        try {
+          const res = await Cartify.api('/api/addresses', { method: 'POST', body: JSON.stringify(payload) });
+          selectedAddressId = res.address.id;
+          inlineForm.reset();
+          inlineForm.classList.add('hidden');
+          Cartify.toast('Delivery address saved & selected');
+          loadAddresses();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      document.getElementById('place-order-btn').addEventListener('click', async () => {
+        if (!Cartify.state.user) {
+          Cartify.toast('Please sign in first to place your order.', 'info');
+          window.location.href = '/account.html?redirect=/checkout.html';
+          return;
+        }
+        if (!Cartify.state.cart.length) {
+          Cartify.toast('Your cart is empty.', 'error');
+          return;
+        }
+        if (!selectedAddressId) {
+          Cartify.toast('Please select or add a delivery address.', 'error');
+          return;
+        }
+        const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+        const orderGiftNote = document.getElementById('order-gift-note').value.trim();
+
+        const btn = document.getElementById('place-order-btn');
+        btn.disabled = true;
+        btn.textContent = 'Confirming Order…';
+        try {
+          const res = await Cartify.api('/api/orders', {
+            method: 'POST',
+            body: JSON.stringify({
+              address_id: selectedAddressId,
+              discount_code: appliedCoupon ? appliedCoupon.code : '',
+              payment_method: paymentMethod,
+              order_gift_note: orderGiftNote,
+            }),
+          });
+          await Cartify.refreshCart();
+          document.getElementById('checkout-content').classList.add('hidden');
+          document.getElementById('order-success').classList.remove('hidden');
+          document.getElementById('success-order-num').textContent = res.order.order_number;
+          document.getElementById('success-order-total').textContent = Cartify.formatINR(res.order.total);
+          Cartify.toast(res.message);
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+          btn.disabled = false;
+          btn.textContent = 'Place Order Now';
+        }
+      });
+
+      document.addEventListener('cartify:ready', () => {
+        renderCart();
+        loadAddresses();
+      });
+      document.addEventListener('cartify:cart-updated', renderCart);
+    })();
+  </script>
+</body>
+</html>

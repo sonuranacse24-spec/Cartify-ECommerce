@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: cartify-handicrafts
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: sonurana1233.2006@gmail.com
+      - key: ADMIN_PASSWORD
+        value: Rana@2006
+      - key: DEMO_OTP
+        value: "true"
+      - key: DATA_DIR
+        value: ./data
+    # Note: To persist SQLite data across redeploys on a paid Render plan,
+    # attach a Render Disk mounted at /var/data and set DATA_DIR=/var/data.

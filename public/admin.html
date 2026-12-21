@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console (OTP Verified) | Cartify Handicrafts</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="cartify-navbar"></div>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Admin Login + 2-Step OTP Gate -->
+    <section id="admin-login-view" class="hidden max-w-md mx-auto card p-7 sm:p-9 space-y-6 animate-fade-up">
+      <div class="text-center space-y-2">
+        <img src="/images/logo.png" alt="Cartify logo" class="w-12 h-12 brand-logo mx-auto" />
+        <span class="badge bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">🛡️ OTP-Protected Console</span>
+        <h1 class="font-serif text-3xl font-bold text-stone-900 dark:text-white">Admin Sign In</h1>
+        <p class="text-xs text-stone-500">Verify credentials with a 6-digit one-time password.</p>
+      </div>
+
+      <!-- Step 1: Credentials -->
+      <form id="admin-step1-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Admin Email</label>
+          <input type="email" name="email" required value="sonurana1233.2006@gmail.com" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Password</label>
+          <input type="password" name="password" required placeholder="Enter admin password" class="input-field" />
+        </div>
+        <button type="submit" id="request-otp-btn" class="btn-primary w-full">Send Verification OTP</button>
+      </form>
+
+      <!-- Step 2: 6-digit OTP Verify -->
+      <form id="admin-step2-form" class="hidden space-y-4">
+        <div id="otp-delivery-banner" class="rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 p-4 text-xs text-amber-900 dark:text-amber-200 space-y-1"></div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Enter 6-Digit OTP</label>
+          <input type="text" name="otp" required maxlength="6" inputmode="numeric" pattern="\d{6}" placeholder="••••••"
+                 class="input-field text-center text-2xl font-mono tracking-[0.45em] py-3" />
+        </div>
+        <button type="submit" id="verify-otp-btn" class="btn-primary w-full">Verify OTP & Enter Console</button>
+        <div class="flex justify-between text-xs">
+          <button type="button" id="back-step1-btn" class="text-stone-500 hover:underline">← Change Email</button>
+          <button type="button" id="resend-otp-btn" class="text-clay-700 dark:text-amber-400 font-semibold hover:underline">Resend OTP</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard Console -->
+    <section id="admin-dashboard-view" class="hidden space-y-7">
+      <div class="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="badge bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-[11px]">✓ OTP Verified Session</span>
+          <h1 class="font-serif text-3xl font-bold text-stone-900 dark:text-white mt-1.5">Cartify Admin Console</h1>
+          <p id="admin-meta" class="text-xs text-stone-500 mt-0.5"></p>
+        </div>
+        <div class="flex gap-2.5">
+          <a href="/" class="btn-secondary text-sm">View Storefront</a>
+          <button type="button" id="admin-logout-btn" class="btn-secondary text-sm text-red-600 dark:text-red-400">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-atab="overview" class="atab-btn">📊 Overview</button>
+        <button type="button" data-atab="categories" class="atab-btn">🗂️ Categories</button>
+        <button type="button" data-atab="products" class="atab-btn">🏺 Items & Prices</button>
+        <button type="button" data-atab="discounts" class="atab-btn">🏷️ Discounts</button>
+        <button type="button" data-atab="orders" class="atab-btn">📦 View Orders</button>
+        <button type="button" data-atab="place-order" class="atab-btn">➕ Place Order</button>
+      </div>
+
+      <!-- Overview Panel -->
+      <div id="apanel-overview" class="admin-panel space-y-6">
+        <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="card p-6">
+            <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white mb-4">Recent Orders</h2>
+            <div id="overview-recent-orders" class="space-y-3 text-sm"></div>
+          </div>
+          <div class="card p-6">
+            <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white mb-4">Low Stock Alerts</h2>
+            <div id="overview-low-stock" class="space-y-3 text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Panel -->
+      <div id="apanel-categories" class="admin-panel hidden grid lg:grid-cols-12 gap-6 items-start">
+        <form id="admin-cat-form" class="lg:col-span-4 card p-6 space-y-3.5">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white">Add Category</h2>
+          <input name="name" required placeholder="Category Name (e.g. Bamboo Crafts)" class="input-field" />
+          <textarea name="description" rows="2" placeholder="Short description" class="input-field"></textarea>
+          <input name="image_url" placeholder="Image URL (e.g. /images/prod-jute.jpg)" value="/images/prod-jute.jpg" class="input-field" />
+          <input name="display_order" type="number" min="0" value="8" placeholder="Display order" class="input-field" />
+          <button type="submit" class="btn-primary w-full text-sm">+ Add Category</button>
+        </form>
+        <div class="lg:col-span-8 card p-6">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white mb-4">All Categories</h2>
+          <div id="admin-categories-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Products & Prices Panel -->
+      <div id="apanel-products" class="admin-panel hidden grid lg:grid-cols-12 gap-6 items-start">
+        <form id="admin-prod-form" class="lg:col-span-4 card p-6 space-y-3">
+          <h2 id="prod-form-title" class="font-serif text-xl font-bold text-stone-900 dark:text-white">Add Item & Price</h2>
+          <input type="hidden" name="edit_id" value="" />
+          <input name="name" required placeholder="Item Name" class="input-field" />
+          <select name="category_id" id="prod-cat-select" required class="input-field"></select>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input name="price" type="number" min="1" step="0.01" required placeholder="Price (₹)" class="input-field" />
+            <input name="compare_price" type="number" min="0" step="0.01" placeholder="MRP (₹)" class="input-field" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input name="stock" type="number" min="0" required placeholder="Stock Qty" value="15" class="input-field" />
+            <input name="origin_region" placeholder="Origin (e.g. Jaipur)" class="input-field" />
+          </div>
+          <input name="artisan_name" placeholder="Artisan Name" class="input-field" />
+          <input name="material" placeholder="Material (e.g. Brass, Clay)" class="input-field" />
+          <input name="image_url" placeholder="Image URL (/images/prod-terracotta.jpg)" value="/images/prod-terracotta.jpg" class="input-field" />
+          <input name="short_desc" placeholder="Short summary" class="input-field" />
+          <textarea name="description" rows="2" placeholder="Full craft story" class="input-field"></textarea>
+          <label class="flex items-center gap-2 text-xs"><input type="checkbox" name="is_featured" class="accent-clay-700" /> Mark as Featured Craft</label>
+          <div class="flex gap-2">
+            <button type="submit" id="prod-submit-btn" class="btn-primary flex-1 text-sm">Save Item</button>
+            <button type="button" id="prod-cancel-edit" class="hidden btn-secondary text-sm">Cancel</button>
+          </div>
+        </form>
+        <div class="lg:col-span-8 card p-6 overflow-x-auto">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white mb-4">Catalog Inventory</h2>
+          <table class="w-full text-sm text-left min-w-[600px]">
+            <thead class="text-xs uppercase text-stone-500 border-b border-stone-200 dark:border-stone-800">
+              <tr><th class="py-2.5 pr-3">Item</th><th class="py-2.5 pr-3">Category</th><th class="py-2.5 pr-3">Price</th><th class="py-2.5 pr-3">Stock</th><th class="py-2.5 text-right">Actions</th></tr>
+            </thead>
+            <tbody id="admin-products-tbody" class="divide-y divide-stone-100 dark:divide-stone-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Discounts Panel -->
+      <div id="apanel-discounts" class="admin-panel hidden grid lg:grid-cols-12 gap-6 items-start">
+        <form id="admin-disc-form" class="lg:col-span-4 card p-6 space-y-3.5">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white">Create Discount Code</h2>
+          <input name="code" required placeholder="CODE (e.g. DIWALI20)" class="input-field uppercase font-mono" />
+          <input name="description" required placeholder="Short offer description" class="input-field" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <select name="type" class="input-field">
+              <option value="percent">Percent (%)</option>
+              <option value="flat">Flat (₹)</option>
+            </select>
+            <input name="value" type="number" min="1" required placeholder="Value" class="input-field" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input name="min_order_amount" type="number" min="0" value="500" placeholder="Min Order (₹)" class="input-field" />
+            <input name="max_discount" type="number" min="0" placeholder="Max Cap (₹)" class="input-field" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input name="valid_from" type="date" class="input-field text-xs" />
+            <input name="valid_until" type="date" class="input-field text-xs" />
+          </div>
+          <button type="submit" class="btn-primary w-full text-sm">+ Add Discount</button>
+        </form>
+        <div class="lg:col-span-8 card p-6 space-y-3">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white mb-2">Active & Saved Discounts</h2>
+          <div id="admin-discounts-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- View Orders Panel -->
+      <div id="apanel-orders" class="admin-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-serif text-2xl font-bold text-stone-900 dark:text-white">All Customer Orders</h2>
+          <select id="admin-order-filter" class="input-field w-44">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Packed">Packed</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="admin-orders-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Place Order Manually (Admin Responsibility) -->
+      <div id="apanel-place-order" class="admin-panel hidden">
+        <form id="admin-place-order-form" class="card p-6 sm:p-8 max-w-3xl space-y-5">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-stone-900 dark:text-white">Place Assisted / Walk-in Order</h2>
+            <p class="text-sm text-stone-500 mt-1">Create an order directly on behalf of a customer (phone, WhatsApp, or exhibition sale).</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <input name="customer_name" required placeholder="Customer Full Name" class="input-field" />
+            <input name="customer_phone" required maxlength="10" inputmode="numeric" pattern="\d{10}" placeholder="10-digit Mobile No." class="input-field" />
+            <input name="customer_email" type="email" placeholder="Customer Email (optional)" class="input-field sm:col-span-2" />
+            <input name="address_line" required placeholder="Delivery Address" class="input-field sm:col-span-2" />
+            <input name="city" required placeholder="City" class="input-field" />
+            <input name="state" required placeholder="State" class="input-field" />
+            <input name="pincode" maxlength="6" inputmode="numeric" placeholder="PIN Code" class="input-field" />
+            <select name="payment_method" class="input-field">
+              <option value="COD">Cash on Delivery</option>
+              <option value="UPI">UPI Paid</option>
+              <option value="Card">Card Paid</option>
+            </select>
+          </div>
+
+          <div class="border-t border-stone-200 dark:border-stone-800 pt-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-stone-900 dark:text-white text-sm">Order Items</h3>
+              <button type="button" id="add-order-line-btn" class="text-xs font-bold text-clay-700 dark:text-amber-400 hover:underline">+ Add Another Item</button>
+            </div>
+            <div id="admin-order-lines" class="space-y-2.5"></div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <input name="discount_code" placeholder="Coupon Code (optional)" class="input-field uppercase font-mono" />
+            <input name="order_gift_note" placeholder="Gift / Personalization Note (optional)" class="input-field" />
+          </div>
+
+          <button type="submit" class="btn-primary px-8">Confirm & Place Order</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="cartify-footer"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    (function () {
+      const loginView = document.getElementById('admin-login-view');
+      const dashView = document.getElementById('admin-dashboard-view');
+      const step1 = document.getElementById('admin-step1-form');
+      const step2 = document.getElementById('admin-step2-form');
+      let pendingEmail = '';
+      let pendingPassword = '';
+      let allCategories = [];
+      let allProducts = [];
+
+      // OTP Step 1
+      async function requestOtp() {
+        const btn = document.getElementById('request-otp-btn');
+        btn.disabled = true;
+        btn.textContent = 'Sending OTP…';
+        try {
+          const res = await Cartify.api('/api/admin/auth/request-otp', {
+            method: 'POST',
+            body: JSON.stringify({ email: pendingEmail, password: pendingPassword }),
+          });
+          step1.classList.add('hidden');
+          step2.classList.remove('hidden');
+          const banner = document.getElementById('otp-delivery-banner');
+          banner.innerHTML = `<p class="font-semibold">${Cartify.escapeHtml(res.message)}</p>${
+            res.demoOtp
+              ? `<p class="mt-1">Demo Verification Code: <strong class="font-mono text-base tracking-widest px-2 py-0.5 rounded bg-stone-900 text-amber-400">${Cartify.escapeHtml(res.demoOtp)}</strong></p>`
+              : ''
+          }`;
+          Cartify.toast('6-digit OTP generated!', 'info');
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Verification OTP';
+        }
+      }
+
+      step1.addEventListener('submit', (e) => {
+        e.preventDefault();
+        pendingEmail = step1.email.value.trim();
+        pendingPassword = step1.password.value;
+        requestOtp();
+      });
+      document.getElementById('resend-otp-btn').addEventListener('click', requestOtp);
+      document.getElementById('back-step1-btn').addEventListener('click', () => {
+        step2.classList.add('hidden');
+        step1.classList.remove('hidden');
+      });
+
+      // OTP Step 2
+      step2.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const otp = step2.otp.value.trim();
+        try {
+          const res = await Cartify.api('/api/admin/auth/verify-otp', {
+            method: 'POST',
+            body: JSON.stringify({ email: pendingEmail, otp }),
+          });
+          Cartify.setStoredToken(res.token);
+          Cartify.state.user = res.user;
+          Cartify.toast(res.message);
+          renderGate();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', () => Cartify.logout('/admin.html'));
+
+      // Tabs
+      function switchAdminTab(tab) {
+        document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`apanel-${tab}`)?.classList.remove('hidden');
+        document.querySelectorAll('.atab-btn').forEach((btn) => {
+          const active = btn.dataset.atab === tab;
+          btn.className = `atab-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition ${
+            active
+              ? 'bg-stone-900 text-white border-stone-900 dark:bg-amber-500 dark:text-stone-950 dark:border-amber-500 shadow'
+              : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-300 dark:border-stone-700 hover:border-clay-500'
+          }`;
+        });
+        if (tab === 'overview') loadOverview();
+        if (tab === 'categories') loadCategories();
+        if (tab === 'products') { loadCategories().then(loadProducts); }
+        if (tab === 'discounts') loadDiscounts();
+        if (tab === 'orders') loadOrders();
+        if (tab === 'place-order') loadProducts().then(ensureOrderLine);
+      }
+      document.querySelectorAll('.atab-btn').forEach((b) =>
+        b.addEventListener('click', () => switchAdminTab(b.dataset.atab))
+      );
+
+      // Overview
+      async function loadOverview() {
+        const res = await Cartify.api('/api/admin/overview');
+        const s = res.stats;
+        document.getElementById('kpi-grid').innerHTML = [
+          ['Total Revenue', Cartify.formatINR(s.revenue), 'Excluding cancelled'],
+          ['Active Orders', s.activeOrders, `${s.totalOrders} total orders`],
+          ['Live Products', s.totalProducts, `${s.totalCategories} categories`],
+          ['Customers', s.totalUsers, `${s.activeDiscounts} active coupons`],
+        ]
+          .map(
+            ([label, val, sub]) => `
+          <div class="card p-5">
+            <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">${label}</p>
+            <p class="font-serif text-3xl font-bold text-stone-900 dark:text-white mt-1.5">${val}</p>
+            <p class="text-[11px] text-stone-400 mt-1">${sub}</p>
+          </div>`
+          )
+          .join('');
+
+        document.getElementById('overview-recent-orders').innerHTML = (res.recentOrders || [])
+          .map(
+            (o) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60">
+            <div>
+              <p class="font-mono font-bold text-xs">${Cartify.escapeHtml(o.order_number)}</p>
+              <p class="text-xs text-stone-500">${Cartify.escapeHtml(o.customer_name)} • ${o.items.length} item(s)</p>
+            </div>
+            <div class="text-right">
+              <p class="font-bold">${Cartify.formatINR(o.total)}</p>
+              <span class="text-[11px] font-semibold text-clay-700 dark:text-amber-400">${Cartify.escapeHtml(o.status)}</span>
+            </div>
+          </div>`
+          )
+          .join('') || '<p class="text-stone-500">No orders yet.</p>';
+
+        document.getElementById('overview-low-stock').innerHTML = (res.lowStock || [])
+          .map(
+            (p) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${Cartify.escapeHtml(p.image_url)}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+              <span class="font-medium truncate">${Cartify.escapeHtml(p.name)}</span>
+            </div>
+            <span class="badge ${p.stock <= 5 ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'} shrink-0">${p.stock} left</span>
+          </div>`
+          )
+          .join('') || '<p class="text-emerald-600 text-sm">All items are well stocked!</p>';
+      }
+
+      // Categories
+      async function loadCategories() {
+        const res = await Cartify.api('/api/admin/categories');
+        allCategories = res.categories || [];
+        document.getElementById('prod-cat-select').innerHTML = allCategories
+          .map((c) => `<option value="${c.id}">${Cartify.escapeHtml(c.name)}</option>`)
+          .join('');
+        document.getElementById('admin-categories-list').innerHTML = allCategories
+          .map(
+            (c) => `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-stone-200 dark:border-stone-800">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${Cartify.escapeHtml(c.image_url)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+              <div class="min-w-0">
+                <p class="font-bold text-stone-900 dark:text-white truncate">${Cartify.escapeHtml(c.name)}</p>
+                <p class="text-xs text-stone-500 truncate">${c.product_count} item(s) • ${Cartify.escapeHtml(c.description)}</p>
+              </div>
+            </div>
+            <button type="button" data-del-cat="${c.id}" class="text-xs font-semibold text-red-500 hover:underline shrink-0">Delete</button>
+          </div>`
+          )
+          .join('');
+        document.querySelectorAll('[data-del-cat]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            if (!confirm('Delete this category?')) return;
+            await Cartify.api(`/api/admin/categories/${b.dataset.delCat}`, { method: 'DELETE' });
+            Cartify.toast('Category removed', 'info');
+            loadCategories();
+          })
+        );
+      }
+
+      document.getElementById('admin-cat-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = e.currentTarget;
+        try {
+          const res = await Cartify.api('/api/admin/categories', {
+            method: 'POST',
+            body: JSON.stringify(Object.fromEntries(new FormData(f).entries())),
+          });
+          Cartify.toast(res.message);
+          f.reset();
+          loadCategories();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      // Products
+      async function loadProducts() {
+        const res = await Cartify.api('/api/admin/products');
+        allProducts = res.products || [];
+        document.getElementById('admin-products-tbody').innerHTML = allProducts
+          .map(
+            (p) => `
+          <tr>
+            <td class="py-3 pr-3">
+              <div class="flex items-center gap-2.5">
+                <img src="${Cartify.escapeHtml(p.image_url)}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+                <div>
+                  <p class="font-semibold text-stone-900 dark:text-white">${Cartify.escapeHtml(p.name)}</p>
+                  <p class="text-[11px] text-stone-500">${Cartify.escapeHtml(p.artisan_name)}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 pr-3 text-xs text-stone-600 dark:text-stone-400">${Cartify.escapeHtml(p.category_name || '—')}</td>
+            <td class="py-3 pr-3 font-bold">${Cartify.formatINR(p.price)}</td>
+            <td class="py-3 pr-3"><span class="badge ${p.stock <= 5 ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">${p.stock}</span></td>
+            <td class="py-3 text-right space-x-2">
+              <button type="button" data-edit-prod="${p.id}" class="text-xs font-semibold text-clay-700 dark:text-amber-400 hover:underline">Edit</button>
+              <button type="button" data-del-prod="${p.id}" class="text-xs font-semibold text-red-500 hover:underline">Delete</button>
+            </td>
+          </tr>`
+          )
+          .join('');
+
+        document.querySelectorAll('[data-edit-prod]').forEach((b) =>
+          b.addEventListener('click', () => {
+            const p = allProducts.find((x) => x.id === Number(b.dataset.editProd));
+            if (!p) return;
+            const f = document.getElementById('admin-prod-form');
+            f.edit_id.value = p.id;
+            f.name.value = p.name;
+            f.category_id.value = p.category_id || '';
+            f.price.value = p.price;
+            f.compare_price.value = p.compare_price || '';
+            f.stock.value = p.stock;
+            f.origin_region.value = p.origin_region || '';
+            f.artisan_name.value = p.artisan_name || '';
+            f.material.value = p.material || '';
+            f.image_url.value = p.image_url || '';
+            f.short_desc.value = p.short_desc || '';
+            f.description.value = p.description || '';
+            f.is_featured.checked = Boolean(p.is_featured);
+            document.getElementById('prod-form-title').textContent = 'Edit Item & Price';
+            document.getElementById('prod-cancel-edit').classList.remove('hidden');
+            f.scrollIntoView({ behavior: 'smooth' });
+          })
+        );
+        document.querySelectorAll('[data-del-prod]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            if (!confirm('Delete this item?')) return;
+            await Cartify.api(`/api/admin/products/${b.dataset.delProd}`, { method: 'DELETE' });
+            Cartify.toast('Item deleted', 'info');
+            loadProducts();
+          })
+        );
+      }
+
+      function resetProdForm() {
+        const f = document.getElementById('admin-prod-form');
+        f.reset();
+        f.edit_id.value = '';
+        document.getElementById('prod-form-title').textContent = 'Add Item & Price';
+        document.getElementById('prod-cancel-edit').classList.add('hidden');
+      }
+      document.getElementById('prod-cancel-edit').addEventListener('click', resetProdForm);
+
+      document.getElementById('admin-prod-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = e.currentTarget;
+        const payload = Object.fromEntries(new FormData(f).entries());
+        payload.is_featured = f.is_featured.checked;
+        const editId = f.edit_id.value;
+        try {
+          const res = await Cartify.api(editId ? `/api/admin/products/${editId}` : '/api/admin/products', {
+            method: editId ? 'PUT' : 'POST',
+            body: JSON.stringify(payload),
+          });
+          Cartify.toast(res.message);
+          resetProdForm();
+          loadProducts();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      // Discounts
+      async function loadDiscounts() {
+        const res = await Cartify.api('/api/admin/discounts');
+        const list = res.discounts || [];
+        document.getElementById('admin-discounts-list').innerHTML = list
+          .map(
+            (d) => `
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-stone-200 dark:border-stone-800">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-stone-900 dark:text-white tracking-wider">${Cartify.escapeHtml(d.code)}</span>
+                <span class="badge ${d.is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-stone-200 text-stone-600'} text-[10px]">${d.is_active ? 'Active' : 'Paused'}</span>
+                <span class="text-xs font-semibold text-clay-700 dark:text-amber-400">${d.type === 'percent' ? d.value + '% OFF' : '₹' + d.value + ' OFF'}</span>
+              </div>
+              <p class="text-xs text-stone-500 mt-1">${Cartify.escapeHtml(d.description)} • Min ${Cartify.formatINR(d.min_order_amount)} • Used ${d.used_count}x</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-toggle-disc="${d.id}" data-active="${d.is_active}" class="btn-secondary text-xs py-1 px-3">${d.is_active ? 'Pause' : 'Activate'}</button>
+              <button type="button" data-del-disc="${d.id}" class="text-xs font-semibold text-red-500 hover:underline px-2">Delete</button>
+            </div>
+          </div>`
+          )
+          .join('') || '<p class="text-sm text-stone-500">No discounts created yet.</p>';
+
+        document.querySelectorAll('[data-toggle-disc]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            await Cartify.api(`/api/admin/discounts/${b.dataset.toggleDisc}`, {
+              method: 'PUT',
+              body: JSON.stringify({ is_active: b.dataset.active !== '1' }),
+            });
+            loadDiscounts();
+          })
+        );
+        document.querySelectorAll('[data-del-disc]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            if (!confirm('Delete this discount code?')) return;
+            await Cartify.api(`/api/admin/discounts/${b.dataset.delDisc}`, { method: 'DELETE' });
+            loadDiscounts();
+          })
+        );
+      }
+
+      document.getElementById('admin-disc-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = e.currentTarget;
+        try {
+          const res = await Cartify.api('/api/admin/discounts', {
+            method: 'POST',
+            body: JSON.stringify(Object.fromEntries(new FormData(f).entries())),
+          });
+          Cartify.toast(res.message);
+          f.reset();
+          loadDiscounts();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      // Orders
+      async function loadOrders() {
+        const status = document.getElementById('admin-order-filter').value;
+        const res = await Cartify.api(`/api/admin/orders?status=${encodeURIComponent(status)}`);
+        const orders = res.orders || [];
+        document.getElementById('admin-orders-list').innerHTML = orders
+          .map((o) => {
+            const addr = o.shipping_address || {};
+            return `
+            <div class="card p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+                <div>
+                  <span class="font-mono font-bold">${Cartify.escapeHtml(o.order_number)}</span>
+                  ${o.placed_by_admin ? `<span class="badge bg-indigo-100 text-indigo-800 text-[10px] ml-2">Admin Placed</span>` : ''}
+                  <p class="text-xs text-stone-500 mt-0.5">${Cartify.escapeHtml(o.customer_name)} • ${Cartify.escapeHtml(o.customer_phone)} • ${Cartify.escapeHtml(o.customer_email)}</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="font-bold text-lg">${Cartify.formatINR(o.total)}</span>
+                  <select data-order-status="${o.id}" class="input-field py-1.5 text-xs w-36">
+                    ${['Pending', 'Confirmed', 'Packed', 'Shipped', 'Delivered', 'Cancelled']
+                      .map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="text-xs text-stone-600 dark:text-stone-400 space-y-1">
+                ${(o.items || []).map((it) => `<p>• <strong>${Cartify.escapeHtml(it.product_name)}</strong> × ${it.quantity} (${Cartify.formatINR(it.line_total)})${it.gift_message ? ` — 🎁 "${Cartify.escapeHtml(it.gift_message)}"` : ''}${it.personalization_note ? ` — Note: ${Cartify.escapeHtml(it.personalization_note)}` : ''}</p>`).join('')}
+                <p class="pt-1 text-stone-500">Ship to: ${Cartify.escapeHtml(addr.line1 || '')}, ${Cartify.escapeHtml(addr.city || '')}, ${Cartify.escapeHtml(addr.state || '')} ${Cartify.escapeHtml(addr.pincode || '')} • ${Cartify.escapeHtml(o.payment_method)}</p>
+              </div>
+            </div>`;
+          })
+          .join('') || '<div class="card p-8 text-center text-stone-500">No orders match this status.</div>';
+
+        document.querySelectorAll('[data-order-status]').forEach((sel) =>
+          sel.addEventListener('change', async () => {
+            try {
+              const res = await Cartify.api(`/api/admin/orders/${sel.dataset.orderStatus}/status`, {
+                method: 'PATCH',
+                body: JSON.stringify({ status: sel.value }),
+              });
+              Cartify.toast(res.message);
+              loadOrders();
+            } catch (err) {
+              Cartify.toast(err.message, 'error');
+            }
+          })
+        );
+      }
+      document.getElementById('admin-order-filter').addEventListener('change', loadOrders);
+
+      // Admin Manual Order Placement
+      function addOrderLine() {
+        const container = document.getElementById('admin-order-lines');
+        const row = document.createElement('div');
+        row.className = 'grid sm:grid-cols-12 gap-2 items-center';
+        row.innerHTML = `
+          <select class="input-field sm:col-span-6 line-prod text-xs">
+            ${allProducts.map((p) => `<option value="${p.id}">${Cartify.escapeHtml(p.name)} — ${Cartify.formatINR(p.price)} (${p.stock} left)</option>`).join('')}
+          </select>
+          <input type="number" min="1" value="1" class="input-field sm:col-span-2 line-qty text-xs" placeholder="Qty" />
+          <input type="text" class="input-field sm:col-span-3 line-note text-xs" placeholder="Note (opt)" />
+          <button type="button" class="sm:col-span-1 text-red-500 font-bold text-sm hover:underline line-rm">×</button>
+        `;
+        row.querySelector('.line-rm').addEventListener('click', () => {
+          if (container.children.length > 1) row.remove();
+        });
+        container.appendChild(row);
+      }
+      function ensureOrderLine() {
+        const container = document.getElementById('admin-order-lines');
+        if (container.children.length === 0) addOrderLine();
+      }
+      document.getElementById('add-order-line-btn').addEventListener('click', addOrderLine);
+
+      document.getElementById('admin-place-order-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = e.currentTarget;
+        const payload = Object.fromEntries(new FormData(f).entries());
+        payload.items = Array.from(document.querySelectorAll('#admin-order-lines > div')).map((row) => ({
+          product_id: Number(row.querySelector('.line-prod').value),
+          quantity: Number(row.querySelector('.line-qty').value || 1),
+          personalization_note: row.querySelector('.line-note').value.trim(),
+        }));
+        try {
+          const res = await Cartify.api('/api/admin/orders', { method: 'POST', body: JSON.stringify(payload) });
+          Cartify.toast(res.message);
+          f.reset();
+          document.getElementById('admin-order-lines').innerHTML = '';
+          ensureOrderLine();
+          switchAdminTab('orders');
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      function renderGate() {
+        const user = Cartify.state.user;
+        if (!user || user.role !== 'admin') {
+          loginView.classList.remove('hidden');
+          dashView.classList.add('hidden');
+          return;
+        }
+        loginView.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        document.getElementById('admin-meta').textContent = `Signed in as ${user.email}`;
+        switchAdminTab('overview');
+      }
+
+      document.addEventListener('cartify:ready', renderGate);
+    })();
+  </script>
+</body>
+</html>

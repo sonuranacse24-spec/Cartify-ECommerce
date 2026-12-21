@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — Orders, Wishlist & Addresses | Cartify</title>
+  <meta name="description" content="Sign in or register on Cartify to manage your order history, self-service cancellations, saved craft wishlist, and multiple delivery addresses." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="cartify-navbar"></div>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Guest Auth Section -->
+    <section id="auth-view" class="hidden max-w-lg mx-auto card p-7 sm:p-9 space-y-6 animate-fade-up">
+      <div class="text-center space-y-2">
+        <img src="/images/logo.png" alt="Cartify logo" class="w-12 h-12 brand-logo mx-auto" />
+        <h1 class="font-serif text-3xl font-bold text-stone-900 dark:text-white">Welcome to Cartify</h1>
+        <p class="text-sm text-stone-500 dark:text-stone-400">Track orders, save crafts & manage delivery addresses.</p>
+      </div>
+
+      <div class="grid grid-cols-2 rounded-full bg-stone-100 dark:bg-stone-800 p-1">
+        <button type="button" id="tab-login" class="rounded-full py-2 text-sm font-semibold bg-white dark:bg-stone-950 shadow transition">Sign In</button>
+        <button type="button" id="tab-register" class="rounded-full py-2 text-sm font-semibold text-stone-500 transition">Create Account</button>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Email Address</label>
+          <input type="email" name="email" required placeholder="you@example.com" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Password</label>
+          <input type="password" name="password" required placeholder="Enter password" class="input-field" />
+        </div>
+        <button type="submit" class="btn-primary w-full">Sign In</button>
+        <p class="text-xs text-center text-stone-500 pt-1">
+          Demo customer: <span class="font-mono">aarav.mehta@example.com</span> / <span class="font-mono">Demo@1234</span><br/>
+          Administrator? <a href="/admin.html" class="underline text-clay-700 dark:text-amber-400">Use Admin OTP Console →</a>
+        </p>
+      </form>
+
+      <form id="register-form" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Full Name</label>
+          <input type="text" name="name" required placeholder="e.g. Priya Sharma" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Email Address</label>
+          <input type="email" name="email" required placeholder="priya@example.com" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Contact No. (Max 10 Digits)</label>
+          <input type="tel" name="contact_no" required maxlength="10" inputmode="numeric" pattern="\d{10}" placeholder="9876543210" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Primary Delivery Address</label>
+          <textarea name="address" rows="2" required placeholder="House no, Street, City, State, PIN" class="input-field"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Password (Stored as SHA-1 hash)</label>
+          <input type="password" name="password" minlength="6" required placeholder="Min 6 characters" class="input-field" />
+        </div>
+        <button type="submit" class="btn-primary w-full">Create My Account</button>
+      </form>
+    </section>
+
+    <!-- Signed-in Portal -->
+    <section id="portal-view" class="hidden space-y-8">
+      <div class="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-clay-700 dark:text-amber-400">Customer Portal</p>
+          <h1 id="portal-greeting" class="font-serif text-3xl font-bold text-stone-900 dark:text-white mt-0.5">Hello!</h1>
+          <p id="portal-meta" class="text-sm text-stone-500 mt-0.5"></p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="/admin.html" id="portal-admin-btn" class="hidden btn-secondary text-sm">Open Admin Console</a>
+          <button type="button" id="logout-btn" class="btn-secondary text-sm text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/50">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-ptab="orders" class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">📦 Order History</button>
+        <button type="button" data-ptab="wishlist" class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">❤️ Saved Crafts</button>
+        <button type="button" data-ptab="addresses" class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">📍 Address Book</button>
+        <button type="button" data-ptab="profile" class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">👤 Profile</button>
+      </div>
+
+      <!-- Orders Tab -->
+      <div id="panel-orders" class="portal-panel space-y-4"></div>
+
+      <!-- Wishlist Tab -->
+      <div id="panel-wishlist" class="portal-panel hidden">
+        <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+
+      <!-- Addresses Tab -->
+      <div id="panel-addresses" class="portal-panel hidden space-y-6">
+        <div class="card p-6 space-y-4">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white">Add Delivery Address</h2>
+          <form id="address-form" class="grid sm:grid-cols-2 gap-3.5">
+            <input name="label" placeholder="Label (Home, Work, Parents…)" value="Home" class="input-field" required />
+            <input name="recipient_name" placeholder="Recipient Full Name" class="input-field" required />
+            <input name="contact_no" placeholder="10-digit Contact No." maxlength="10" inputmode="numeric" pattern="\d{10}" class="input-field" required />
+            <input name="pincode" placeholder="PIN / Postal Code" maxlength="6" inputmode="numeric" class="input-field" required />
+            <input name="line1" placeholder="Flat / House No., Street" class="input-field sm:col-span-2" required />
+            <input name="line2" placeholder="Landmark / Area (Optional)" class="input-field sm:col-span-2" />
+            <input name="city" placeholder="City" class="input-field" required />
+            <input name="state" placeholder="State" class="input-field" required />
+            <label class="sm:col-span-2 flex items-center gap-2 text-sm cursor-pointer">
+              <input type="checkbox" name="is_default" class="accent-clay-700" /> Set as default delivery address
+            </label>
+            <div class="sm:col-span-2">
+              <button type="submit" class="btn-primary text-sm">Save Address</button>
+            </div>
+          </form>
+        </div>
+        <div id="addresses-list" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div id="panel-profile" class="portal-panel hidden">
+        <div class="card p-6 max-w-xl space-y-4">
+          <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white">Update Profile Details</h2>
+          <form id="profile-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 mb-1">Full Name</label>
+              <input type="text" name="name" required class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 mb-1">Email (read-only)</label>
+              <input type="email" name="email" disabled class="input-field opacity-60 cursor-not-allowed" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 mb-1">Contact No. (10 digits)</label>
+              <input type="tel" name="contact_no" maxlength="10" inputmode="numeric" pattern="\d{10}" required class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 mb-1">Default Address</label>
+              <textarea name="address" rows="2" class="input-field"></textarea>
+            </div>
+            <button type="submit" class="btn-primary text-sm">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cartify-footer"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    (function () {
+      const redirectTo = new URLSearchParams(window.location.search).get('redirect') || '';
+      const authView = document.getElementById('auth-view');
+      const portalView = document.getElementById('portal-view');
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+
+      // Sanitize 10-digit numeric phone inputs live
+      document.querySelectorAll('input[name="contact_no"]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/\D/g, '').slice(0, 10);
+        });
+      });
+
+      // Auth tab switching
+      document.getElementById('tab-login').addEventListener('click', () => {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        document.getElementById('tab-login').classList.add('bg-white', 'dark:bg-stone-950', 'shadow');
+        document.getElementById('tab-login').classList.remove('text-stone-500');
+        document.getElementById('tab-register').classList.remove('bg-white', 'dark:bg-stone-950', 'shadow');
+        document.getElementById('tab-register').classList.add('text-stone-500');
+      });
+      document.getElementById('tab-register').addEventListener('click', () => {
+        regForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        document.getElementById('tab-register').classList.add('bg-white', 'dark:bg-stone-950', 'shadow');
+        document.getElementById('tab-register').classList.remove('text-stone-500');
+        document.getElementById('tab-login').classList.remove('bg-white', 'dark:bg-stone-950', 'shadow');
+        document.getElementById('tab-login').classList.add('text-stone-500');
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(loginForm).entries());
+        try {
+          const res = await Cartify.api('/api/auth/login', { method: 'POST', body: JSON.stringify(data) });
+          Cartify.setStoredToken(res.token);
+          Cartify.toast(`Welcome back, ${res.user.name}!`);
+          if (redirectTo) window.location.href = redirectTo;
+          else await Cartify.loadSession();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+          if (err.data && err.data.requireAdminOtp) {
+            setTimeout(() => (window.location.href = '/admin.html'), 900);
+          }
+        }
+      });
+
+      regForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(regForm).entries());
+        try {
+          const res = await Cartify.api('/api/auth/register', { method: 'POST', body: JSON.stringify(data) });
+          Cartify.setStoredToken(res.token);
+          Cartify.toast(res.message);
+          if (redirectTo) window.location.href = redirectTo;
+          else await Cartify.loadSession();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => Cartify.logout('/'));
+
+      // Portal tabs
+      function switchTab(tab) {
+        document.querySelectorAll('.portal-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`panel-${tab}`)?.classList.remove('hidden');
+        document.querySelectorAll('.ptab-btn').forEach((btn) => {
+          const active = btn.dataset.ptab === tab;
+          btn.className = `ptab-btn shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold border transition ${
+            active
+              ? 'bg-stone-900 text-white border-stone-900 dark:bg-amber-500 dark:text-stone-950 dark:border-amber-500 shadow'
+              : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-300 dark:border-stone-700 hover:border-clay-500'
+          }`;
+        });
+        if (tab === 'orders') loadOrders();
+        if (tab === 'wishlist') loadWishlist();
+        if (tab === 'addresses') loadAddresses();
+      }
+      document.querySelectorAll('.ptab-btn').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          window.location.hash = btn.dataset.ptab;
+          switchTab(btn.dataset.ptab);
+        })
+      );
+
+      const STATUS_STYLES = {
+        Pending: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+        Confirmed: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300',
+        Packed: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300',
+        Shipped: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300',
+        Delivered: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+        Cancelled: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
+      };
+
+      async function loadOrders() {
+        const el = document.getElementById('panel-orders');
+        const res = await Cartify.api('/api/orders');
+        const orders = res.orders || [];
+        if (!orders.length) {
+          el.innerHTML = `<div class="card p-10 text-center text-stone-500">You haven't placed any orders yet. <a href="/" class="text-clay-700 dark:text-amber-400 font-semibold underline">Start exploring crafts →</a></div>`;
+          return;
+        }
+        el.innerHTML = orders
+          .map((o) => {
+            const addr = o.shipping_address || {};
+            const canCancel = ['Pending', 'Confirmed', 'Packed'].includes(o.status);
+            return `
+            <article class="card p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-3.5">
+                <div>
+                  <span class="font-mono font-bold text-stone-900 dark:text-white">${Cartify.escapeHtml(o.order_number)}</span>
+                  <span class="text-xs text-stone-500 ml-2">${new Date(o.created_at + 'Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span class="badge ${STATUS_STYLES[o.status] || ''}">${Cartify.escapeHtml(o.status)}</span>
+                  <span class="font-bold text-lg text-stone-900 dark:text-white">${Cartify.formatINR(o.total)}</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                ${(o.items || [])
+                  .map(
+                    (it) => `
+                  <div class="flex items-center gap-3">
+                    <img src="${Cartify.escapeHtml(it.product_image || '/images/prod-terracotta.jpg')}" alt="${Cartify.escapeHtml(it.product_name)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                    <div class="flex-1 min-w-0 text-sm">
+                      <p class="font-semibold text-stone-900 dark:text-white truncate">${Cartify.escapeHtml(it.product_name)} × ${it.quantity}</p>
+                      ${it.gift_message ? `<p class="text-xs text-clay-700 dark:text-amber-300">🎁 "${Cartify.escapeHtml(it.gift_message)}"</p>` : ''}
+                      ${it.personalization_note ? `<p class="text-xs text-stone-500">Note: ${Cartify.escapeHtml(it.personalization_note)}</p>` : ''}
+                    </div>
+                    <span class="text-sm font-semibold">${Cartify.formatINR(it.line_total)}</span>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 border-t border-stone-100 dark:border-stone-800 text-xs text-stone-500">
+                <div>
+                  <p><strong class="text-stone-700 dark:text-stone-300">Deliver to:</strong> ${Cartify.escapeHtml(addr.recipient_name || o.customer_name)} — ${Cartify.escapeHtml(addr.line1 || '')}, ${Cartify.escapeHtml(addr.city || '')} ${Cartify.escapeHtml(addr.pincode || '')}</p>
+                  <p class="mt-0.5">Payment: ${Cartify.escapeHtml(o.payment_method)} (${Cartify.escapeHtml(o.payment_status)}) ${o.discount_code ? `• Coupon ${Cartify.escapeHtml(o.discount_code)} (−${Cartify.formatINR(o.discount_amount)})` : ''}</p>
+                  ${o.cancel_reason ? `<p class="mt-1 text-red-600 dark:text-red-400">Cancellation reason: ${Cartify.escapeHtml(o.cancel_reason)}</p>` : ''}
+                </div>
+                ${canCancel ? `<button type="button" data-cancel-order="${o.id}" class="btn-secondary text-xs py-1.5 px-4 text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/60 shrink-0">Cancel Order</button>` : ''}
+              </div>
+            </article>`;
+          })
+          .join('');
+
+        el.querySelectorAll('[data-cancel-order]').forEach((btn) =>
+          btn.addEventListener('click', async () => {
+            const reason = prompt('Please share a quick reason for cancellation (optional):', 'Ordered by mistake');
+            if (reason === null) return;
+            try {
+              const res = await Cartify.api(`/api/orders/${btn.dataset.cancelOrder}/cancel`, {
+                method: 'POST',
+                body: JSON.stringify({ reason }),
+              });
+              Cartify.toast(res.message);
+              loadOrders();
+            } catch (err) {
+              Cartify.toast(err.message, 'error');
+            }
+          })
+        );
+      }
+
+      async function loadWishlist() {
+        const grid = document.getElementById('wishlist-grid');
+        const res = await Cartify.api('/api/wishlist');
+        const items = res.items || [];
+        if (!items.length) {
+          grid.innerHTML = `<div class="col-span-full card p-10 text-center text-stone-500">No saved crafts yet. Tap the heart icon on any item!</div>`;
+          return;
+        }
+        const map = new Map(items.map((i) => [i.id, i]));
+        grid.innerHTML = items.map((i) => Cartify.productCardHTML(i)).join('');
+        Cartify.bindProductCardEvents(grid, map);
+      }
+
+      async function loadAddresses() {
+        const list = document.getElementById('addresses-list');
+        const res = await Cartify.api('/api/addresses');
+        const addrs = res.addresses || [];
+        if (!addrs.length) {
+          list.innerHTML = `<p class="text-sm text-stone-500">No addresses saved yet.</p>`;
+          return;
+        }
+        list.innerHTML = addrs
+          .map(
+            (a) => `
+          <div class="card p-5 space-y-2 ${a.is_default ? 'border-clay-600 dark:border-amber-500' : ''}">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-stone-900 dark:text-white">${Cartify.escapeHtml(a.label)}</span>
+                ${a.is_default ? `<span class="badge bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px]">Default</span>` : ''}
+              </div>
+              <div class="flex gap-2">
+                ${!a.is_default ? `<button type="button" data-addr-def="${a.id}" class="text-xs font-semibold text-clay-700 dark:text-amber-400 hover:underline">Set Default</button>` : ''}
+                <button type="button" data-addr-del="${a.id}" class="text-xs font-semibold text-red-500 hover:underline">Delete</button>
+              </div>
+            </div>
+            <p class="text-sm font-medium text-stone-800 dark:text-stone-200">${Cartify.escapeHtml(a.recipient_name)} • ${Cartify.escapeHtml(a.contact_no)}</p>
+            <p class="text-xs text-stone-500">${Cartify.escapeHtml(a.line1)}${a.line2 ? ', ' + Cartify.escapeHtml(a.line2) : ''}, ${Cartify.escapeHtml(a.city)}, ${Cartify.escapeHtml(a.state)} - ${Cartify.escapeHtml(a.pincode)}</p>
+          </div>`
+          )
+          .join('');
+        list.querySelectorAll('[data-addr-def]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            await Cartify.api(`/api/addresses/${b.dataset.addrDef}/default`, { method: 'PATCH' });
+            Cartify.toast('Default shipping address updated');
+            loadAddresses();
+          })
+        );
+        list.querySelectorAll('[data-addr-del]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            if (!confirm('Remove this saved address?')) return;
+            await Cartify.api(`/api/addresses/${b.dataset.addrDel}`, { method: 'DELETE' });
+            Cartify.toast('Address deleted', 'info');
+            loadAddresses();
+          })
+        );
+      }
+
+      document.getElementById('address-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const payload = Object.fromEntries(new FormData(form).entries());
+        payload.is_default = form.is_default.checked;
+        try {
+          await Cartify.api('/api/addresses', { method: 'POST', body: JSON.stringify(payload) });
+          form.reset();
+          Cartify.toast('Delivery address saved');
+          loadAddresses();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      document.getElementById('profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        try {
+          const res = await Cartify.api('/api/auth/profile', {
+            method: 'PUT',
+            body: JSON.stringify({
+              name: form.name.value,
+              contact_no: form.contact_no.value,
+              address: form.address.value,
+            }),
+          });
+          Cartify.state.user = res.user;
+          Cartify.toast(res.message);
+          renderView();
+        } catch (err) {
+          Cartify.toast(err.message, 'error');
+        }
+      });
+
+      function renderView() {
+        const user = Cartify.state.user;
+        if (!user) {
+          authView.classList.remove('hidden');
+          portalView.classList.add('hidden');
+          return;
+        }
+        authView.classList.add('hidden');
+        portalView.classList.remove('hidden');
+        document.getElementById('portal-greeting').textContent = `Welcome, ${user.name}`;
+        document.getElementById('portal-meta').textContent = `${user.email} • ${user.contact_no}`;
+        document.getElementById('portal-admin-btn').classList.toggle('hidden', user.role !== 'admin');
+
+        const pf = document.getElementById('profile-form');
+        pf.name.value = user.name;
+        pf.email.value = user.email;
+        pf.contact_no.value = user.contact_no;
+        pf.address.value = user.address || '';
+
+        const hash = window.location.hash.replace('#', '');
+        switchTab(['orders', 'wishlist', 'addresses', 'profile'].includes(hash) ? hash : 'orders');
+      }
+
+      document.addEventListener('cartify:ready', renderView);
+      document.addEventListener('cartify:wishlist-updated', () => {
+        if (!document.getElementById('panel-wishlist').classList.contains('hidden')) loadWishlist();
+      });
+    })();
+  </script>
+</body>
+</html>

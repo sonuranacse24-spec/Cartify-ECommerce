@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartify — Handcrafted Goods, Pottery, Brass & Local Artisan Store</title>
+  <meta name="description" content="Shop authentic handmade Indian handicrafts, terracotta pottery, brass diyas, indigo handloom textiles, rosewood carvings, and eco jute baskets directly from local artisans on Cartify." />
+  <meta name="keywords" content="handicrafts online india, local artisan goods, handmade pottery, terracotta vase, brass diya, block print table runner, madhubani painting, sustainable jute baskets, personalized gifts, cartify" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Cartify Handicrafts & Local Goods" />
+  <link rel="canonical" href="/" />
+  <link rel="icon" href="/images/logo.png" type="image/png" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cartify — Handicrafts & Local Artisan Goods" />
+  <meta property="og:description" content="Discover heirloom terracotta, solid brass, handloom cotton, and custom-wrapped artisan gifts shipped straight from local makers." />
+  <meta property="og:image" content="/images/hero-handicrafts.jpg" />
+  <meta property="og:site_name" content="Cartify" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cartify — Handcrafted Heritage & Local Goods" />
+  <meta name="twitter:description" content="Authentic handmade crafts with custom gift personalization, fast shipping, and direct artisan support." />
+  <meta name="twitter:image" content="/images/hero-handicrafts.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <!-- Structured Data (JSON-LD) for Google & Bing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Cartify",
+    "description": "E-commerce marketplace for authentic handicrafts, pottery, brass metalwork, handloom textiles, and local artisan goods.",
+    "logo": "/images/logo.png",
+    "image": "/images/hero-handicrafts.jpg",
+    "priceRange": "₹799 - ₹3500"
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="cartify-navbar"></div>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-stone-200/70 dark:border-stone-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6 animate-fade-up">
+          <span class="badge bg-clay-100 dark:bg-amber-900/40 text-clay-800 dark:text-amber-300 border border-clay-200 dark:border-amber-700/50">
+            ✦ Direct from 120+ Local Artisan Guilds
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-stone-900 dark:text-white">
+            Handcrafted Stories for <span class="text-clay-700 dark:text-amber-400 italic">Thoughtful</span> Homes.
+          </h1>
+          <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-xl leading-relaxed">
+            Shop small-batch terracotta pottery, solid brass lamps, indigo block-prints, and carved keepsake boxes—with custom gift notes, easy order management, and local craftsmanship in every detail.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#catalog" class="btn-primary text-sm sm:text-base">
+              Shop Collection
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="/blogs.html" class="btn-secondary text-sm sm:text-base">Read Tech Blogs</a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-5 border-t border-stone-200 dark:border-stone-800 max-w-md">
+            <div>
+              <p class="font-serif text-2xl font-bold text-stone-900 dark:text-white">100%</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Authentic Handmade</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-stone-900 dark:text-white">4.9★</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Customer Rating</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-stone-900 dark:text-white">Gift</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Personalization</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative animate-fade-up">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-stone-200/80 dark:border-stone-800 aspect-[16/11]">
+            <img src="/images/hero-handicrafts.jpg" alt="Handcrafted terracotta vase, brass diya, indigo textile, and carved wood bowl" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/35 via-transparent to-transparent"></div>
+          </div>
+          <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-2xl p-4 shadow-xl animate-float-slow">
+            <img src="/images/logo.png" alt="Cartify seal" class="w-10 h-10 brand-logo" />
+            <div>
+              <p class="text-xs font-bold text-stone-900 dark:text-white">Artisan Certified</p>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">Pokhran • Moradabad • Bagru</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Highlights -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="card p-4 sm:p-5 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-clay-100 dark:bg-amber-900/40 text-clay-700 dark:text-amber-400 flex items-center justify-center shrink-0">🎁</span>
+          <div>
+            <p class="text-sm font-bold text-stone-900 dark:text-white">Custom Gift Notes</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Wrap & personalize any item</p>
+          </div>
+        </div>
+        <div class="card p-4 sm:p-5 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">🚚</span>
+          <div>
+            <p class="text-sm font-bold text-stone-900 dark:text-white">Multi-Address Book</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Ship to Home, Studio or Friends</p>
+          </div>
+        </div>
+        <div class="card p-4 sm:p-5 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">↺</span>
+          <div>
+            <p class="text-sm font-bold text-stone-900 dark:text-white">Easy Self-Cancel</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Instant cancel before dispatch</p>
+          </div>
+        </div>
+        <div class="card p-4 sm:p-5 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">🛡️</span>
+          <div>
+            <p class="text-sm font-bold text-stone-900 dark:text-white">OTP-Secured Admin</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Verified catalog & order control</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-clay-700 dark:text-amber-400">Curated Crafts</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-1">Shop by Category</h2>
+        </div>
+        <button type="button" id="reset-category-btn" class="text-sm font-semibold text-clay-700 dark:text-amber-400 hover:underline self-start sm:self-auto">View All Crafts →</button>
+      </div>
+      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5">
+        <div class="skeleton h-32"></div>
+        <div class="skeleton h-32"></div>
+        <div class="skeleton h-32"></div>
+        <div class="skeleton h-32"></div>
+        <div class="skeleton h-32"></div>
+        <div class="skeleton h-32"></div>
+        <div class="skeleton h-32"></div>
+      </div>
+    </section>
+
+    <!-- Active Coupons Strip -->
+    <section id="coupons-strip" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 reveal hidden">
+      <div class="rounded-2xl bg-gradient-to-r from-stone-900 via-clay-900 to-stone-900 dark:from-stone-900 dark:via-amber-950/80 dark:to-stone-900 border border-stone-800 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-white">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Live Store Discounts</p>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Save More on Local Handicrafts</h3>
+        </div>
+        <div id="coupons-list" class="flex flex-wrap gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Full Product Catalog -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-clay-700 dark:text-amber-400">Small-Batch Drops</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-1">Our Handcrafted Collection</h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+            <input type="search" id="catalog-search" placeholder="Search pottery, brass, artisan…" class="input-field pl-10" />
+          </div>
+          <select id="catalog-sort" class="input-field sm:w-48">
+            <option value="featured">Sort: Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="newest">Newest Arrivals</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-4"></div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="skeleton h-96"></div>
+        <div class="skeleton h-96"></div>
+        <div class="skeleton h-96"></div>
+        <div class="skeleton h-96"></div>
+      </div>
+    </section>
+
+    <!-- Artisan Story Section -->
+    <section id="artisan-story" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="card overflow-hidden grid lg:grid-cols-2">
+        <div class="relative min-h-[280px] sm:min-h-[360px]">
+          <img src="/images/prod-madhubani.jpg" alt="Traditional framed Madhubani folk art on handmade cotton paper" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-8 sm:p-12 flex flex-col justify-center space-y-5">
+          <span class="text-xs uppercase tracking-[0.2em] font-semibold text-clay-700 dark:text-amber-400">The Cartify Promise</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white leading-tight">Preserving Centuries of Craft in a Modern Digital Storefront</h2>
+          <p class="text-stone-600 dark:text-stone-300 leading-relaxed">
+            Every terracotta vessel, peacock diya, and indigo weave on Cartify funds a real artisan household—from Pokhran potters and Bagru block-printers to Mithila folk painters. Add a custom gift card or handwritten personalization note directly before checkout.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/account.html" class="btn-primary text-sm">Create Free Account</a>
+            <a href="#catalog" class="btn-secondary text-sm">Explore All Goods</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Blogs Preview (SEO Traffic Engine) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-clay-700 dark:text-amber-400">Engineering & Growth</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-1">Latest Technical Blogs</h2>
+        </div>
+        <a href="/blogs.html" class="btn-secondary text-sm self-start sm:self-auto">View All Articles →</a>
+      </div>
+      <div id="home-blogs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="skeleton h-80"></div>
+        <div class="skeleton h-80"></div>
+        <div class="skeleton h-80"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cartify-footer"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (function () {
+      let activeCategory = 'all';
+      let categoriesCache = [];
+      let productMap = new Map();
+
+      const catGrid = document.getElementById('categories-grid');
+      const pillsEl = document.getElementById('category-pills');
+      const prodGrid = document.getElementById('products-grid');
+      const searchInput = document.getElementById('catalog-search');
+      const sortSelect = document.getElementById('catalog-sort');
+
+      async function loadCategories() {
+        const res = await Cartify.api('/api/categories');
+        categoriesCache = res.categories || [];
+        catGrid.innerHTML = categoriesCache
+          .map(
+            (c) => `
+          <button type="button" data-cat-card="${Cartify.escapeHtml(c.slug)}"
+                  class="card group p-3 text-center hover:-translate-y-1 hover:border-clay-400 dark:hover:border-amber-500 transition flex flex-col items-center">
+            <img src="${Cartify.escapeHtml(c.image_url)}" alt="${Cartify.escapeHtml(c.name)}" loading="lazy"
+                 class="w-16 h-16 rounded-2xl object-cover mb-2.5 group-hover:scale-105 transition" />
+            <span class="text-xs font-bold text-stone-900 dark:text-stone-100 leading-snug">${Cartify.escapeHtml(c.name)}</span>
+            <span class="text-[10px] text-stone-500 mt-0.5">${c.product_count} craft${c.product_count === 1 ? '' : 's'}</span>
+          </button>`
+          )
+          .join('');
+
+        catGrid.querySelectorAll('[data-cat-card]').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.catCard;
+            renderPills();
+            loadProducts();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+          })
+        );
+        renderPills();
+      }
+
+      function renderPills() {
+        const allItems = [{ slug: 'all', name: 'All Crafts' }, ...categoriesCache];
+        pillsEl.innerHTML = allItems
+          .map((c) => {
+            const active = activeCategory === c.slug;
+            return `<button type="button" data-pill="${Cartify.escapeHtml(c.slug)}"
+              class="shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition ${
+                active
+                  ? 'bg-stone-900 text-white border-stone-900 dark:bg-amber-500 dark:text-stone-950 dark:border-amber-500 shadow'
+                  : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-300 dark:border-stone-700 hover:border-clay-500'
+              }">${Cartify.escapeHtml(c.name)}</button>`;
+          })
+          .join('');
+        pillsEl.querySelectorAll('[data-pill]').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.pill;
+            renderPills();
+            loadProducts();
+          })
+        );
+      }
+
+      async function loadProducts() {
+        const params = new URLSearchParams();
+        if (activeCategory && activeCategory !== 'all') params.set('category', activeCategory);
+        if (searchInput.value.trim()) params.set('search', searchInput.value.trim());
+        if (sortSelect.value) params.set('sort', sortSelect.value);
+
+        const res = await Cartify.api(`/api/products?${params.toString()}`);
+        const products = res.products || [];
+        productMap = new Map(products.map((p) => [p.id, p]));
+
+        if (products.length === 0) {
+          prodGrid.innerHTML = `
+            <div class="col-span-full card p-12 text-center">
+              <p class="font-serif text-2xl font-bold text-stone-800 dark:text-stone-200">No crafts match your search</p>
+              <p class="text-sm text-stone-500 mt-2">Try clearing filters or searching for pottery, brass, or textiles.</p>
+              <button type="button" id="empty-reset-btn" class="btn-secondary mt-5 text-sm">Show All Crafts</button>
+            </div>`;
+          prodGrid.querySelector('#empty-reset-btn').addEventListener('click', () => {
+            activeCategory = 'all';
+            searchInput.value = '';
+            renderPills();
+            loadProducts();
+          });
+          return;
+        }
+
+        prodGrid.innerHTML = products.map((p) => Cartify.productCardHTML(p)).join('');
+        Cartify.bindProductCardEvents(prodGrid, productMap);
+      }
+
+      async function loadCoupons() {
+        try {
+          const res = await Cartify.api('/api/discounts/active');
+          const list = res.discounts || [];
+          if (!list.length) return;
+          document.getElementById('coupons-strip').classList.remove('hidden');
+          const box = document.getElementById('coupons-list');
+          box.innerHTML = list
+            .slice(0, 3)
+            .map(
+              (d) => `
+            <button type="button" data-copy-code="${Cartify.escapeHtml(d.code)}"
+                    class="group flex items-center gap-2 rounded-xl border border-amber-400/50 bg-white/10 hover:bg-amber-400 hover:text-stone-950 px-3.5 py-2 text-left transition">
+              <span class="font-mono font-bold text-sm tracking-wider">${Cartify.escapeHtml(d.code)}</span>
+              <span class="text-[11px] opacity-80">${d.type === 'percent' ? d.value + '% off' : '₹' + d.value + ' off'}</span>
+            </button>`
+            )
+            .join('');
+          box.querySelectorAll('[data-copy-code]').forEach((btn) =>
+            btn.addEventListener('click', () => {
+              navigator.clipboard?.writeText(btn.dataset.copyCode);
+              Cartify.toast(`Copied coupon code ${btn.dataset.copyCode}!`);
+            })
+          );
+        } catch {}
+      }
+
+      async function loadHomeBlogs() {
+        try {
+          const res = await Cartify.api('/api/blogs');
+          const blogs = (res.blogs || []).slice(0, 3);
+          const grid = document.getElementById('home-blogs-grid');
+          grid.innerHTML = blogs
+            .map(
+              (b) => `
+            <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" class="card group overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl">
+              <div class="aspect-[16/10] overflow-hidden bg-stone-100 dark:bg-stone-800">
+                <img src="${Cartify.escapeHtml(b.cover_image)}" alt="${Cartify.escapeHtml(b.title)}" loading="lazy"
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 mb-2">
+                  <span class="font-semibold text-clay-700 dark:text-amber-400">${Cartify.escapeHtml(b.category)}</span>
+                  <span>${Cartify.escapeHtml(b.reading_time)}</span>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-white group-hover:text-clay-700 dark:group-hover:text-amber-400 transition leading-snug">${Cartify.escapeHtml(b.title)}</h3>
+                <p class="text-sm text-stone-600 dark:text-stone-400 mt-2 line-clamp-2 flex-1">${Cartify.escapeHtml(b.excerpt)}</p>
+                <span class="mt-4 text-xs font-semibold text-clay-700 dark:text-amber-400">Read Article →</span>
+              </div>
+            </a>`
+            )
+            .join('');
+        } catch {}
+      }
+
+      document.getElementById('reset-category-btn').addEventListener('click', () => {
+        activeCategory = 'all';
+        searchInput.value = '';
+        renderPills();
+        loadProducts();
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      let debounce;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(debounce);
+        debounce = setTimeout(loadProducts, 260);
+      });
+      sortSelect.addEventListener('change', loadProducts);
+
+      document.addEventListener('cartify:wishlist-updated', () => {
+        if (productMap.size > 0) {
+          prodGrid.innerHTML = Array.from(productMap.values()).map((p) => Cartify.productCardHTML(p)).join('');
+          Cartify.bindProductCardEvents(prodGrid, productMap);
+        }
+      });
+
+      loadCategories();
+      loadProducts();
+      loadCoupons();
+      loadHomeBlogs();
+    })();
+  </script>
+</body>
+</html>

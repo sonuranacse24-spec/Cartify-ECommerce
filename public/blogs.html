@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Blogs — Node.js, SQLite, SEO & Web Security | Cartify</title>
+  <meta name="description" content="In-depth technical engineering blogs from Cartify covering Node.js + SQLite e-commerce architecture, Technical SEO & Core Web Vitals for Google/Bing, and OTP-secured admin consoles." />
+  <meta name="keywords" content="nodejs sqlite ecommerce tutorial, technical seo google bing ranking, core web vitals guide, otp admin authentication nodejs, cartify tech blog" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="/blogs.html" />
+  <link rel="icon" href="/images/logo.png" type="image/png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cartify Technical Blogs — Engineering & SEO Guides" />
+  <meta property="og:description" content="Practical tutorials on building fast Node.js & SQLite e-commerce stores, ranking on Google/Bing, and securing admin consoles with OTP." />
+  <meta property="og:image" content="/images/blog-ecommerce-arch.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Cartify Technical Blogs",
+    "description": "Technical articles on e-commerce backend engineering, SEO ranking strategies, and web application security."
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="cartify-navbar"></div>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+    <header class="max-w-3xl mb-10 animate-fade-up">
+      <span class="badge bg-clay-100 dark:bg-amber-900/40 text-clay-800 dark:text-amber-300">✦ Engineering & SEO Journal</span>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 dark:text-white mt-3 leading-tight">Technical Blogs & Developer Guides</h1>
+      <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 mt-4 leading-relaxed">
+        Deep-dive articles on how Cartify is built—from lightweight Node.js & SQLite commerce engines to Google/Bing technical SEO and OTP-protected admin security.
+      </p>
+    </header>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div id="blog-cat-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div class="relative sm:w-72">
+        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+        <input type="search" id="blog-search" placeholder="Search technical articles…" class="input-field pl-10" />
+      </div>
+    </div>
+
+    <div id="blogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div class="skeleton h-96"></div>
+      <div class="skeleton h-96"></div>
+      <div class="skeleton h-96"></div>
+    </div>
+  </main>
+
+  <div id="cartify-footer"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    (function () {
+      let activeCat = 'all';
+      const cats = ['all', 'Backend Architecture', 'Technical SEO', 'Web Security'];
+      const pillsEl = document.getElementById('blog-cat-pills');
+      const grid = document.getElementById('blogs-grid');
+      const searchEl = document.getElementById('blog-search');
+
+      function renderPills() {
+        pillsEl.innerHTML = cats
+          .map(
+            (c) => `<button type="button" data-bcat="${Cartify.escapeHtml(c)}" class="shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition ${
+              activeCat === c
+                ? 'bg-stone-900 text-white border-stone-900 dark:bg-amber-500 dark:text-stone-950 dark:border-amber-500'
+                : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-300 dark:border-stone-700 hover:border-clay-500'
+            }">${c === 'all' ? 'All Topics' : Cartify.escapeHtml(c)}</button>`
+          )
+          .join('');
+        pillsEl.querySelectorAll('[data-bcat]').forEach((b) =>
+          b.addEventListener('click', () => {
+            activeCat = b.dataset.bcat;
+            renderPills();
+            loadBlogs();
+          })
+        );
+      }
+
+      async function loadBlogs() {
+        const params = new URLSearchParams();
+        if (activeCat !== 'all') params.set('category', activeCat);
+        if (searchEl.value.trim()) params.set('search', searchEl.value.trim());
+        const res = await Cartify.api(`/api/blogs?${params.toString()}`);
+        const blogs = res.blogs || [];
+
+        if (!blogs.length) {
+          grid.innerHTML = `<div class="col-span-full card p-12 text-center text-stone-500">No articles match your query.</div>`;
+          return;
+        }
+
+        grid.innerHTML = blogs
+          .map(
+            (b) => `
+          <article class="card group overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl">
+            <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" class="block aspect-[16/10] overflow-hidden bg-stone-100 dark:bg-stone-800">
+              <img src="${Cartify.escapeHtml(b.cover_image)}" alt="${Cartify.escapeHtml(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </a>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-xs mb-2.5">
+                <span class="badge bg-clay-100 dark:bg-amber-900/40 text-clay-800 dark:text-amber-300">${Cartify.escapeHtml(b.category)}</span>
+                <span class="text-stone-500">${Cartify.escapeHtml(b.reading_time)}</span>
+              </div>
+              <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white leading-snug group-hover:text-clay-700 dark:group-hover:text-amber-400 transition">
+                <a href="/blog.html?slug=${encodeURIComponent(b.slug)}">${Cartify.escapeHtml(b.title)}</a>
+              </h2>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-3 leading-relaxed flex-1">${Cartify.escapeHtml(b.excerpt)}</p>
+              <div class="flex items-center justify-between mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 text-xs">
+                <span class="text-stone-500">${Cartify.escapeHtml(b.author)}</span>
+                <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" class="font-bold text-clay-700 dark:text-amber-400 hover:underline">Read Full Guide →</a>
+              </div>
+            </div>
+          </article>`
+          )
+          .join('');
+      }
+
+      let t;
+      searchEl.addEventListener('input', () => {
+        clearTimeout(t);
+        t = setTimeout(loadBlogs, 250);
+      });
+
+      renderPills();
+      loadBlogs();
+    })();
+  </script>
+</body>
+</html>
