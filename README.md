@@ -1,4 +1,4 @@
-# Cartify — Handicrafts & Local Goods E-Commerce Platform
+# SoraShilp — Handicrafts & Local Goods E-Commerce Platform
 
 A responsive, animated, **Render-deployable** full-stack e-commerce web application built with **HTML, Tailwind CSS, Vanilla JS, Node.js, Express, and SQLite (`sql.js`)**.
 
@@ -77,7 +77,7 @@ This repo includes a ready-to-use [`render.yaml`](render.yaml) Blueprint:
 
 ## 🔍 Google & Bing Indexing Checklist
 
-No website can guarantee a #1 ranking within a fixed timeframe, but these steps give Cartify the fastest possible path to organic indexing:
+No website can guarantee a #1 ranking within a fixed timeframe, but these steps give SoraShilp the fastest possible path to organic indexing:
 
 1. After deploying, verify your domain in **Google Search Console** and **Bing Webmaster Tools**.
 2. Submit your live sitemap URL: `https://your-domain/sitemap.xml`.

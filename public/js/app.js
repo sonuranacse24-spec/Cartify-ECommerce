@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Cartify Shared Client Engine
+   SoraShilp Shared Client Engine
    Theme (Light default / Dark toggle), Auth, Cart + Gift Notes, Wishlist,
    Slide-over Cart Drawer, Toasts, Reveal Animations, Navbar & Footer
    ========================================================================== */
 
 (function () {
-  const THEME_KEY = 'cartify_theme';
-  const GUEST_CART_KEY = 'cartify_guest_cart';
-  const TOKEN_KEY = 'cartify_token';
+  const THEME_KEY = 'sorashilp_theme';
+  const GUEST_CART_KEY = 'sorashilp_guest_cart';
+  const TOKEN_KEY = 'sorashilp_token';
 
   // Apply theme IMMEDIATELY before paint to avoid flash
   const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
@@ -92,10 +92,10 @@
 
   // ---------- Toast Notifications ----------
   function ensureToastContainer() {
-    let el = document.getElementById('cartify-toasts');
+    let el = document.getElementById('sorashilp-toasts');
     if (!el) {
       el = document.createElement('div');
-      el.id = 'cartify-toasts';
+      el.id = 'sorashilp-toasts';
       el.className = 'fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none';
       document.body.appendChild(el);
     }
@@ -172,7 +172,7 @@
     state.authReady = true;
     updateHeaderUI();
     renderCartDrawer();
-    document.dispatchEvent(new CustomEvent('cartify:ready', { detail: { user: state.user } }));
+    document.dispatchEvent(new CustomEvent('sorashilp:ready', { detail: { user: state.user } }));
   }
 
   async function refreshCart() {
@@ -184,7 +184,7 @@
     }
     updateHeaderUI();
     renderCartDrawer();
-    document.dispatchEvent(new CustomEvent('cartify:cart-updated', { detail: { items: state.cart } }));
+    document.dispatchEvent(new CustomEvent('sorashilp:cart-updated', { detail: { items: state.cart } }));
   }
 
   async function refreshWishlist() {
@@ -198,7 +198,7 @@
     } catch {
       state.wishlistIds = new Set();
     }
-    document.dispatchEvent(new CustomEvent('cartify:wishlist-updated', { detail: { ids: state.wishlistIds } }));
+    document.dispatchEvent(new CustomEvent('sorashilp:wishlist-updated', { detail: { ids: state.wishlistIds } }));
   }
 
   async function addToCart(product, opts = {}) {
@@ -254,7 +254,7 @@
 
     updateHeaderUI();
     renderCartDrawer();
-    document.dispatchEvent(new CustomEvent('cartify:cart-updated', { detail: { items: state.cart } }));
+    document.dispatchEvent(new CustomEvent('sorashilp:cart-updated', { detail: { items: state.cart } }));
     toast(`Added "${product.name}" to your bag`);
     if (opts.openDrawer !== false) openCartDrawer();
   }
@@ -278,7 +278,7 @@
     }
     updateHeaderUI();
     renderCartDrawer();
-    document.dispatchEvent(new CustomEvent('cartify:cart-updated', { detail: { items: state.cart } }));
+    document.dispatchEvent(new CustomEvent('sorashilp:cart-updated', { detail: { items: state.cart } }));
   }
 
   async function removeCartItem(itemId) {
@@ -292,7 +292,7 @@
     }
     updateHeaderUI();
     renderCartDrawer();
-    document.dispatchEvent(new CustomEvent('cartify:cart-updated', { detail: { items: state.cart } }));
+    document.dispatchEvent(new CustomEvent('sorashilp:cart-updated', { detail: { items: state.cart } }));
     toast('Item removed from bag', 'info');
   }
 
@@ -317,7 +317,7 @@
         buttonEl.classList.add('heart-pop');
       }
       toast(res.message, res.saved ? 'success' : 'info');
-      document.dispatchEvent(new CustomEvent('cartify:wishlist-updated', { detail: { ids: state.wishlistIds } }));
+      document.dispatchEvent(new CustomEvent('sorashilp:wishlist-updated', { detail: { ids: state.wishlistIds } }));
       return res.saved;
     } catch (err) {
       toast(err.message, 'error');
@@ -359,7 +359,7 @@
 
   // ---------- Inject Header, Footer & Cart Drawer ----------
   function renderNavbar() {
-    const mount = document.getElementById('cartify-navbar');
+    const mount = document.getElementById('sorashilp-navbar');
     if (!mount) return;
     const path = window.location.pathname;
     const navLink = (href, label, match) => {
@@ -378,9 +378,9 @@
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
           <a href="/" class="flex items-center gap-2.5 shrink-0 group">
-            <img src="/images/logo.png" alt="Cartify logo" class="w-9 h-9 sm:w-10 sm:h-10 brand-logo group-hover:scale-105" />
+            <img src="/images/logo.png" alt="SoraShilp logo" class="w-9 h-9 sm:w-10 sm:h-10 brand-logo group-hover:scale-105" />
             <div class="leading-tight">
-              <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-white">Cartify</span>
+              <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-white">SoraShilp</span>
               <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400">Handicrafts & Local</span>
             </div>
           </a>
@@ -437,15 +437,15 @@
   }
 
   function renderFooter() {
-    const mount = document.getElementById('cartify-footer');
+    const mount = document.getElementById('sorashilp-footer');
     if (!mount) return;
     mount.innerHTML = `
       <footer class="mt-20 border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div class="space-y-4">
             <a href="/" class="flex items-center gap-2.5">
-              <img src="/images/logo.png" alt="Cartify brand logo" class="w-10 h-10 brand-logo" />
-              <span class="font-serif text-2xl font-bold text-stone-900 dark:text-white">Cartify</span>
+              <img src="/images/logo.png" alt="SoraShilp brand logo" class="w-10 h-10 brand-logo" />
+              <span class="font-serif text-2xl font-bold text-stone-900 dark:text-white">SoraShilp</span>
             </a>
             <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
               Authentic handicrafts, pottery, handloom textiles, and local artisan treasures delivered straight from makers to your doorstep.
@@ -487,7 +487,7 @@
           </div>
         </div>
         <div class="border-t border-stone-200/80 dark:border-stone-800 py-5 px-4 text-center text-xs text-stone-500 dark:text-stone-400">
-          © ${new Date().getFullYear()} Cartify Handicrafts & Local Goods. Handcrafted with care.
+          © ${new Date().getFullYear()} SoraShilp Handicrafts & Local Goods. Handcrafted with care.
         </div>
       </footer>
     `;
@@ -506,9 +506,9 @@
   }
 
   function ensureCartDrawer() {
-    if (document.getElementById('cartify-drawer-root')) return;
+    if (document.getElementById('sorashilp-drawer-root')) return;
     const root = document.createElement('div');
-    root.id = 'cartify-drawer-root';
+    root.id = 'sorashilp-drawer-root';
     root.className = 'fixed inset-0 z-[80] hidden';
     root.innerHTML = `
       <div id="cart-backdrop" class="drawer-backdrop absolute inset-0 bg-stone-950/50 backdrop-blur-sm opacity-0"></div>
@@ -555,7 +555,7 @@
   function openCartDrawer() {
     ensureCartDrawer();
     renderCartDrawer();
-    const root = document.getElementById('cartify-drawer-root');
+    const root = document.getElementById('sorashilp-drawer-root');
     const backdrop = document.getElementById('cart-backdrop');
     const panel = document.getElementById('cart-panel');
     root.classList.remove('hidden');
@@ -567,7 +567,7 @@
   }
 
   function closeCartDrawer() {
-    const root = document.getElementById('cartify-drawer-root');
+    const root = document.getElementById('sorashilp-drawer-root');
     if (!root) return;
     const backdrop = document.getElementById('cart-backdrop');
     const panel = document.getElementById('cart-panel');
@@ -723,7 +723,7 @@
       <article class="card group overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl">
         <div class="relative aspect-square overflow-hidden bg-stone-100 dark:bg-stone-800">
           <a href="/product.html?slug=${safeSlug}" class="block w-full h-full">
-            <img src="${escapeHtml(p.image_url)}" alt="${safeName} handcrafted by ${escapeHtml(p.artisan_name || 'Cartify')}" loading="lazy"
+            <img src="${escapeHtml(p.image_url)}" alt="${safeName} handcrafted by ${escapeHtml(p.artisan_name || 'SoraShilp')}" loading="lazy"
                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </a>
           <div class="absolute top-3 left-3 flex flex-col gap-1.5">
@@ -745,7 +745,7 @@
           </div>
           <a href="/product.html?slug=${safeSlug}" class="font-serif text-lg font-bold text-stone-900 dark:text-white mt-1.5 hover:text-clay-700 dark:hover:text-amber-400 transition line-clamp-1">${safeName}</a>
           <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 line-clamp-2 flex-1">${escapeHtml(p.short_desc || '')}</p>
-          <p class="text-[11px] text-stone-400 dark:text-stone-500 mt-2">By ${escapeHtml(p.artisan_name || 'Cartify Guild')} • ${escapeHtml(p.origin_region || 'India')}</p>
+          <p class="text-[11px] text-stone-400 dark:text-stone-500 mt-2">By ${escapeHtml(p.artisan_name || 'SoraShilp Guild')} • ${escapeHtml(p.origin_region || 'India')}</p>
           <div class="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-stone-100 dark:border-stone-800">
             <div>
               <span class="text-lg font-bold text-stone-900 dark:text-white">${formatINR(p.price)}</span>
@@ -793,7 +793,7 @@
     loadSession();
   });
 
-  window.Cartify = {
+  window.SoraShilp = {
     state,
     api,
     formatINR,

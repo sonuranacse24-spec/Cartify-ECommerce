@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: cartify-handicrafts
+    name: sorashilp-handicrafts
     runtime: node
     plan: free
     buildCommand: npm install && npm run build

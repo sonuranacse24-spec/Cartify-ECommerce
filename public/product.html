@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Handcrafted Item Details | Cartify Handicrafts</title>
-  <meta name="description" content="Inspect artisan origin, craft materials, dimensions, and add custom gift wrapping or personalization notes to your handcrafted Cartify piece." />
-  <meta name="keywords" content="artisan handicraft details, custom gift personalization, handmade home decor india, cartify product" />
+  <title>Handcrafted Item Details | SoraShilp Handicrafts</title>
+  <meta name="description" content="Inspect artisan origin, craft materials, dimensions, and add custom gift wrapping or personalization notes to your handcrafted SoraShilp piece." />
+  <meta name="keywords" content="artisan handicraft details, custom gift personalization, handmade home decor india, sorashilp product" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" href="/images/logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body class="min-h-screen flex flex-col">
-  <div id="cartify-navbar"></div>
+  <div id="sorashilp-navbar"></div>
 
   <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <nav class="text-xs text-stone-500 dark:text-stone-400 mb-6 flex items-center gap-2">
@@ -41,7 +41,7 @@
     </section>
   </main>
 
-  <div id="cartify-footer"></div>
+  <div id="sorashilp-footer"></div>
   <script src="/js/app.js"></script>
   <script>
     (function () {
@@ -51,9 +51,9 @@
       let relatedMap = new Map();
 
       function injectProductSchema(p) {
-        document.title = `${p.name} — Handcrafted by ${p.artisan_name} | Cartify`;
+        document.title = `${p.name} — Handcrafted by ${p.artisan_name} | SoraShilp`;
         const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.setAttribute('content', `${p.short_desc} Handcrafted in ${p.origin_region}. Order on Cartify with custom gift wrap & personalization.`);
+        if (metaDesc) metaDesc.setAttribute('content', `${p.short_desc} Handcrafted in ${p.origin_region}. Order on SoraShilp with custom gift wrap & personalization.`);
 
         const existing = document.getElementById('product-jsonld');
         if (existing) existing.remove();
@@ -66,7 +66,7 @@
           name: p.name,
           description: p.description,
           image: p.image_url,
-          brand: { '@type': 'Brand', name: 'Cartify' },
+          brand: { '@type': 'Brand', name: 'SoraShilp' },
           aggregateRating: {
             '@type': 'AggregateRating',
             ratingValue: String(p.rating || 4.8),
@@ -86,7 +86,7 @@
         currentProduct = p;
         injectProductSchema(p);
         document.getElementById('crumb-name').textContent = p.name;
-        const saved = Cartify.state.wishlistIds.has(p.id);
+        const saved = SoraShilp.state.wishlistIds.has(p.id);
         const discountPct =
           p.compare_price && p.compare_price > p.price
             ? Math.round(((p.compare_price - p.price) / p.compare_price) * 100)
@@ -95,17 +95,17 @@
         container.innerHTML = `
           <div class="lg:col-span-6 space-y-4">
             <div class="relative rounded-3xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800 shadow-lg aspect-square">
-              <img src="${Cartify.escapeHtml(p.image_url)}" alt="${Cartify.escapeHtml(p.name)}" class="w-full h-full object-cover" />
+              <img src="${SoraShilp.escapeHtml(p.image_url)}" alt="${SoraShilp.escapeHtml(p.name)}" class="w-full h-full object-cover" />
               ${discountPct > 0 ? `<span class="badge bg-clay-700 text-white absolute top-4 left-4 text-sm px-4 py-1.5">${discountPct}% OFF</span>` : ''}
             </div>
             <div class="grid grid-cols-3 gap-3 text-center">
               <div class="card p-3">
                 <p class="text-[11px] uppercase tracking-wider text-stone-500">Origin</p>
-                <p class="text-xs font-bold text-stone-900 dark:text-stone-100 mt-0.5">${Cartify.escapeHtml(p.origin_region)}</p>
+                <p class="text-xs font-bold text-stone-900 dark:text-stone-100 mt-0.5">${SoraShilp.escapeHtml(p.origin_region)}</p>
               </div>
               <div class="card p-3">
                 <p class="text-[11px] uppercase tracking-wider text-stone-500">Artisan</p>
-                <p class="text-xs font-bold text-stone-900 dark:text-stone-100 mt-0.5">${Cartify.escapeHtml(p.artisan_name)}</p>
+                <p class="text-xs font-bold text-stone-900 dark:text-stone-100 mt-0.5">${SoraShilp.escapeHtml(p.artisan_name)}</p>
               </div>
               <div class="card p-3">
                 <p class="text-[11px] uppercase tracking-wider text-stone-500">Stock</p>
@@ -117,22 +117,22 @@
           <div class="lg:col-span-6 space-y-6">
             <div>
               <div class="flex items-center gap-3 text-xs font-semibold">
-                <span class="badge bg-clay-100 dark:bg-amber-900/40 text-clay-800 dark:text-amber-300">${Cartify.escapeHtml(p.category_name || 'Handicraft')}</span>
+                <span class="badge bg-clay-100 dark:bg-amber-900/40 text-clay-800 dark:text-amber-300">${SoraShilp.escapeHtml(p.category_name || 'Handicraft')}</span>
                 <span class="text-amber-600 dark:text-amber-400">★ ${Number(p.rating || 4.8).toFixed(1)} (${p.reviews_count || 0} reviews)</span>
               </div>
-              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-3 leading-tight">${Cartify.escapeHtml(p.name)}</h1>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-3 leading-tight">${SoraShilp.escapeHtml(p.name)}</h1>
               <div class="flex items-baseline gap-3 mt-4">
-                <span class="text-3xl font-bold text-stone-900 dark:text-white">${Cartify.formatINR(p.price)}</span>
-                ${p.compare_price && p.compare_price > p.price ? `<span class="text-lg text-stone-400 line-through">${Cartify.formatINR(p.compare_price)}</span>` : ''}
+                <span class="text-3xl font-bold text-stone-900 dark:text-white">${SoraShilp.formatINR(p.price)}</span>
+                ${p.compare_price && p.compare_price > p.price ? `<span class="text-lg text-stone-400 line-through">${SoraShilp.formatINR(p.compare_price)}</span>` : ''}
                 <span class="text-xs text-stone-500">Incl. all taxes</span>
               </div>
             </div>
 
-            <p class="text-stone-600 dark:text-stone-300 leading-relaxed">${Cartify.escapeHtml(p.description)}</p>
+            <p class="text-stone-600 dark:text-stone-300 leading-relaxed">${SoraShilp.escapeHtml(p.description)}</p>
 
             <div class="card p-4 bg-stone-50/70 dark:bg-stone-900/60 space-y-2 text-sm">
-              <div class="flex justify-between"><span class="text-stone-500">Material</span><span class="font-medium text-stone-900 dark:text-stone-100">${Cartify.escapeHtml(p.material || 'Natural Handcrafted')}</span></div>
-              ${p.dimensions ? `<div class="flex justify-between"><span class="text-stone-500">Dimensions</span><span class="font-medium text-stone-900 dark:text-stone-100">${Cartify.escapeHtml(p.dimensions)}</span></div>` : ''}
+              <div class="flex justify-between"><span class="text-stone-500">Material</span><span class="font-medium text-stone-900 dark:text-stone-100">${SoraShilp.escapeHtml(p.material || 'Natural Handcrafted')}</span></div>
+              ${p.dimensions ? `<div class="flex justify-between"><span class="text-stone-500">Dimensions</span><span class="font-medium text-stone-900 dark:text-stone-100">${SoraShilp.escapeHtml(p.dimensions)}</span></div>` : ''}
               <div class="flex justify-between"><span class="text-stone-500">Dispatch</span><span class="font-medium text-emerald-700 dark:text-emerald-400">Ships within 24–48 hrs</span></div>
             </div>
 
@@ -201,13 +201,13 @@
           openDrawer,
         });
 
-        document.getElementById('btn-add-cart').addEventListener('click', () => Cartify.addToCart(p, getOpts(true)));
+        document.getElementById('btn-add-cart').addEventListener('click', () => SoraShilp.addToCart(p, getOpts(true)));
         document.getElementById('btn-buy-now').addEventListener('click', async () => {
-          await Cartify.addToCart(p, getOpts(false));
+          await SoraShilp.addToCart(p, getOpts(false));
           window.location.href = '/checkout.html';
         });
         document.getElementById('btn-wish').addEventListener('click', async (e) => {
-          const isSaved = await Cartify.toggleWishlist(p.id, e.currentTarget);
+          const isSaved = await SoraShilp.toggleWishlist(p.id, e.currentTarget);
           const svg = e.currentTarget.querySelector('svg');
           svg.setAttribute('fill', isSaved ? 'currentColor' : 'none');
           svg.classList.toggle('text-rose-500', isSaved);
@@ -221,21 +221,21 @@
           return;
         }
         try {
-          const res = await Cartify.api(`/api/products/${encodeURIComponent(slug)}`);
+          const res = await SoraShilp.api(`/api/products/${encodeURIComponent(slug)}`);
           renderProduct(res.product);
           if (res.related && res.related.length) {
             relatedMap = new Map(res.related.map((r) => [r.id, r]));
             document.getElementById('related-section').classList.remove('hidden');
             const rGrid = document.getElementById('related-grid');
-            rGrid.innerHTML = res.related.map((r) => Cartify.productCardHTML(r)).join('');
-            Cartify.bindProductCardEvents(rGrid, relatedMap);
+            rGrid.innerHTML = res.related.map((r) => SoraShilp.productCardHTML(r)).join('');
+            SoraShilp.bindProductCardEvents(rGrid, relatedMap);
           }
         } catch (err) {
-          container.innerHTML = `<div class="col-span-full card p-12 text-center"><h1 class="font-serif text-2xl font-bold">Craft not found</h1><p class="text-stone-500 mt-2">${Cartify.escapeHtml(err.message)}</p><a href="/" class="btn-primary mt-5">Browse Store</a></div>`;
+          container.innerHTML = `<div class="col-span-full card p-12 text-center"><h1 class="font-serif text-2xl font-bold">Craft not found</h1><p class="text-stone-500 mt-2">${SoraShilp.escapeHtml(err.message)}</p><a href="/" class="btn-primary mt-5">Browse Store</a></div>`;
         }
       }
 
-      document.addEventListener('cartify:ready', () => {
+      document.addEventListener('sorashilp:ready', () => {
         if (currentProduct) renderProduct(currentProduct);
       });
       load();

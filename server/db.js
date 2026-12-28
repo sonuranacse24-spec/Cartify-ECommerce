@@ -4,7 +4,7 @@ const initSqlJs = require('sql.js');
 const { hashPasswordSha1 } = require('./auth');
 
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, '..', 'data'));
-const DB_PATH = path.join(DATA_DIR, 'cartify.db');
+const DB_PATH = path.join(DATA_DIR, 'sorashilp.db');
 
 let db = null;
 
@@ -137,7 +137,7 @@ function createSchema() {
       compare_price REAL,
       stock INTEGER NOT NULL DEFAULT 0,
       image_url TEXT DEFAULT '',
-      artisan_name TEXT DEFAULT 'Cartify Artisan Guild',
+      artisan_name TEXT DEFAULT 'SoraShilp Artisan Guild',
       origin_region TEXT DEFAULT 'India',
       material TEXT DEFAULT 'Handcrafted Natural Material',
       dimensions TEXT DEFAULT '',
@@ -249,7 +249,7 @@ function createSchema() {
       excerpt TEXT NOT NULL,
       content_html TEXT NOT NULL,
       cover_image TEXT NOT NULL,
-      author TEXT NOT NULL DEFAULT 'Cartify Engineering Team',
+      author TEXT NOT NULL DEFAULT 'SoraShilp Engineering Team',
       category TEXT NOT NULL DEFAULT 'Engineering',
       meta_title TEXT NOT NULL,
       meta_description TEXT NOT NULL,
@@ -284,7 +284,7 @@ function seedAdminAndData() {
     runSql(
       `INSERT INTO users (name, email, contact_no, address, password_hash, role)
        VALUES (?, ?, ?, ?, ?, 'admin')`,
-      ['Sonu Rana (Admin)', adminEmail, '9876543210', 'Cartify HQ, Jaipur, Rajasthan', adminPassHash],
+      ['Sonu Rana (Admin)', adminEmail, '9876543210', 'SoraShilp HQ, Jaipur, Rajasthan', adminPassHash],
       false
     );
   }
@@ -507,11 +507,11 @@ function seedAdminAndData() {
         slug: 'building-fast-ecommerce-backend-nodejs-sqlite',
         excerpt: 'A practical engineering guide to designing ACID-safe shopping carts, atomic inventory deductions, and zero-ops SQLite persistence for modern local-goods marketplaces.',
         cover_image: '/images/blog-ecommerce-arch.jpg',
-        author: 'Cartify Engineering Team',
+        author: 'SoraShilp Engineering Team',
         category: 'Backend Architecture',
-        meta_title: 'Node.js & SQLite E-Commerce Architecture Guide | Cartify Tech Blog',
+        meta_title: 'Node.js & SQLite E-Commerce Architecture Guide | SoraShilp Tech Blog',
         meta_description: 'Learn how to architect a scalable, zero-config e-commerce backend using Node.js, Express, and SQLite with atomic order transactions, REST APIs, and Render deployment.',
-        meta_keywords: 'nodejs ecommerce backend, sqlite ecommerce database, express rest api architecture, render deployment nodejs, cartify engineering',
+        meta_keywords: 'nodejs ecommerce backend, sqlite ecommerce database, express rest api architecture, render deployment nodejs, sorashilp engineering',
         reading_time: '7 min read',
         content_html: `
           <p>When launching a niche e-commerce platform for handicrafts and local artisan goods, teams often over-engineer their infrastructure before processing a single order. Combining <strong>Node.js</strong>, <strong>Express</strong>, and embedded <strong>SQLite</strong> delivers remarkable read latency, rock-solid ACID transactions, and effortless cloud deployment on platforms like Render.</p>
@@ -521,7 +521,7 @@ function seedAdminAndData() {
           <ul>
             <li><strong>Zero Network Latency:</strong> Eliminates TCP/TLS handshakes between the Express API and database layer.</li>
             <li><strong>ACID Transactions:</strong> Ensures cart checkout, discount redemption, and stock reduction succeed or roll back together.</li>
-            <li><strong>Portable Backups:</strong> Your entire catalog, customer orders, and blog library reside in a single inspectable <code>cartify.db</code> file.</li>
+            <li><strong>Portable Backups:</strong> Your entire catalog, customer orders, and blog library reside in a single inspectable <code>sorashilp.db</code> file.</li>
             <li><strong>Cloud-Ready Persistence:</strong> Mount a persistent disk via <code>DATA_DIR</code> on Render to keep data intact across deploys.</li>
           </ul>
 
@@ -584,7 +584,7 @@ function seedAdminAndData() {
             </tbody>
           </table>
 
-          <p>By pairing a compiled Tailwind CSS frontend with a lean Node.js + SQLite API, Cartify keeps cold-start times low, hosting costs predictable, and developer iteration remarkably fast.</p>
+          <p>By pairing a compiled Tailwind CSS frontend with a lean Node.js + SQLite API, SoraShilp keeps cold-start times low, hosting costs predictable, and developer iteration remarkably fast.</p>
         `,
       },
       {
@@ -592,9 +592,9 @@ function seedAdminAndData() {
         slug: 'technical-seo-core-web-vitals-google-bing-ranking',
         excerpt: 'From JSON-LD Product schemas and dynamic XML sitemaps to LCP optimization and semantic HTML5 — everything an e-commerce store needs for fast organic indexing.',
         cover_image: '/images/blog-seo-vitals.jpg',
-        author: 'Cartify Growth Engineering',
+        author: 'SoraShilp Growth Engineering',
         category: 'Technical SEO',
-        meta_title: 'Technical SEO & Core Web Vitals for E-Commerce | Cartify Blog',
+        meta_title: 'Technical SEO & Core Web Vitals for E-Commerce | SoraShilp Blog',
         meta_description: 'Master technical SEO for Google Search and Bing with JSON-LD Product markup, dynamic XML sitemaps, meta tags, semantic HTML5, and Core Web Vitals tuning.',
         meta_keywords: 'technical seo ecommerce, google bing ranking guide, core web vitals optimization, json-ld product schema, dynamic xml sitemap nodejs',
         reading_time: '6 min read',
@@ -604,7 +604,7 @@ function seedAdminAndData() {
           <h2>1. On-Page Meta Architecture</h2>
           <p>Every distinct URL on your storefront should broadcast a unique, intent-aligned metadata block inside <code>&lt;head&gt;</code>:</p>
           <ul>
-            <li><strong>Meta Title (50–60 chars):</strong> Place primary product or topic keywords first, followed by the brand name (e.g., <em>Handcrafted Terracotta & Brass Goods | Cartify</em>).</li>
+            <li><strong>Meta Title (50–60 chars):</strong> Place primary product or topic keywords first, followed by the brand name (e.g., <em>Handcrafted Terracotta & Brass Goods | SoraShilp</em>).</li>
             <li><strong>Meta Description (140–160 chars):</strong> Write a crisp value proposition that boosts click-through rate (CTR) from search snippets.</li>
             <li><strong>Canonical URL:</strong> Prevents duplicate content penalties when URLs contain query parameters like <code>?sort=price_asc</code>.</li>
             <li><strong>Open Graph & Twitter Cards:</strong> Produce rich preview cards whenever shoppers share product links or blog guides.</li>
@@ -616,7 +616,7 @@ function seedAdminAndData() {
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Carved Terracotta Heritage Vase",
-  "brand": { "@type": "Brand", "name": "Cartify" },
+  "brand": { "@type": "Brand", "name": "SoraShilp" },
   "offers": {
     "@type": "Offer",
     "priceCurrency": "INR",
@@ -666,9 +666,9 @@ function seedAdminAndData() {
         slug: 'securing-admin-consoles-otp-verification-rbac-sessions',
         excerpt: 'A deep dive into multi-step admin login flows using time-limited 6-digit OTP codes, HMAC-signed HTTP-only session cookies, and strict server-side validation.',
         cover_image: '/images/blog-web-security.jpg',
-        author: 'Cartify Security Engineering',
+        author: 'SoraShilp Security Engineering',
         category: 'Web Security',
-        meta_title: 'Admin OTP Verification & Web Security Guide | Cartify Blog',
+        meta_title: 'Admin OTP Verification & Web Security Guide | SoraShilp Blog',
         meta_description: 'Implement multi-step OTP verification, role-based access control (RBAC), HMAC-signed cookies, and strict input sanitization for Node.js e-commerce admin panels.',
         meta_keywords: 'otp verification nodejs, admin panel security, hmac signed cookies, rbac express middleware, ecommerce security best practices',
         reading_time: '8 min read',
@@ -686,7 +686,7 @@ function seedAdminAndData() {
           <h2>Issuing HMAC-Signed HTTP-Only Cookies</h2>
           <p>Avoid storing admin tokens solely in client-accessible JavaScript where XSS bugs could exfiltrate them. Instead, issue a signed token inside an <code>HttpOnly; SameSite=Lax</code> cookie alongside strict role checks on every admin endpoint:</p>
           <pre><code>function requireAdmin(req, res, next) {
-  const token = req.cookies.cartify_session;
+  const token = req.cookies.sorashilp_session;
   const payload = verifyToken(token);
   if (!payload || payload.role !== 'admin') {
     return res.status(403).json({ error: 'Administrator access required.' });

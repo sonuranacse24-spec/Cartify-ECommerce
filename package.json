@@ -1,7 +1,7 @@
 {
-  "name": "cartify-handicrafts",
+  "name": "sorashilp-handicrafts",
   "version": "1.0.0",
-  "description": "Cartify — Handicrafts & Local Goods E-Commerce Platform built with Node.js, Express, SQLite, HTML, Tailwind CSS, and Vanilla JS.",
+  "description": "SoraShilp — Handicrafts & Local Goods E-Commerce Platform built with Node.js, Express, SQLite, HTML, Tailwind CSS, and Vanilla JS.",
   "main": "server/index.js",
   "engines": {
     "node": ">=18.0.0"

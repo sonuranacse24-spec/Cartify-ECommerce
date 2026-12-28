@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Technical Blogs — Node.js, SQLite, SEO & Web Security | Cartify</title>
-  <meta name="description" content="In-depth technical engineering blogs from Cartify covering Node.js + SQLite e-commerce architecture, Technical SEO & Core Web Vitals for Google/Bing, and OTP-secured admin consoles." />
-  <meta name="keywords" content="nodejs sqlite ecommerce tutorial, technical seo google bing ranking, core web vitals guide, otp admin authentication nodejs, cartify tech blog" />
+  <title>Technical Blogs — Node.js, SQLite, SEO & Web Security | SoraShilp</title>
+  <meta name="description" content="In-depth technical engineering blogs from SoraShilp covering Node.js + SQLite e-commerce architecture, Technical SEO & Core Web Vitals for Google/Bing, and OTP-secured admin consoles." />
+  <meta name="keywords" content="nodejs sqlite ecommerce tutorial, technical seo google bing ranking, core web vitals guide, otp admin authentication nodejs, sorashilp tech blog" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="/blogs.html" />
   <link rel="icon" href="/images/logo.png" type="image/png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Cartify Technical Blogs — Engineering & SEO Guides" />
+  <meta property="og:title" content="SoraShilp Technical Blogs — Engineering & SEO Guides" />
   <meta property="og:description" content="Practical tutorials on building fast Node.js & SQLite e-commerce stores, ranking on Google/Bing, and securing admin consoles with OTP." />
   <meta property="og:image" content="/images/blog-ecommerce-arch.jpg" />
 
@@ -24,20 +24,20 @@
   {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "Cartify Technical Blogs",
+    "name": "SoraShilp Technical Blogs",
     "description": "Technical articles on e-commerce backend engineering, SEO ranking strategies, and web application security."
   }
   </script>
 </head>
 <body class="min-h-screen flex flex-col">
-  <div id="cartify-navbar"></div>
+  <div id="sorashilp-navbar"></div>
 
   <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
     <header class="max-w-3xl mb-10 animate-fade-up">
       <span class="badge bg-clay-100 dark:bg-amber-900/40 text-clay-800 dark:text-amber-300">✦ Engineering & SEO Journal</span>
       <h1 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 dark:text-white mt-3 leading-tight">Technical Blogs & Developer Guides</h1>
       <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 mt-4 leading-relaxed">
-        Deep-dive articles on how Cartify is built—from lightweight Node.js & SQLite commerce engines to Google/Bing technical SEO and OTP-protected admin security.
+        Deep-dive articles on how SoraShilp is built—from lightweight Node.js & SQLite commerce engines to Google/Bing technical SEO and OTP-protected admin security.
       </p>
     </header>
 
@@ -56,7 +56,7 @@
     </div>
   </main>
 
-  <div id="cartify-footer"></div>
+  <div id="sorashilp-footer"></div>
   <script src="/js/app.js"></script>
   <script>
     (function () {
@@ -69,11 +69,11 @@
       function renderPills() {
         pillsEl.innerHTML = cats
           .map(
-            (c) => `<button type="button" data-bcat="${Cartify.escapeHtml(c)}" class="shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition ${
+            (c) => `<button type="button" data-bcat="${SoraShilp.escapeHtml(c)}" class="shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition ${
               activeCat === c
                 ? 'bg-stone-900 text-white border-stone-900 dark:bg-amber-500 dark:text-stone-950 dark:border-amber-500'
                 : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-300 dark:border-stone-700 hover:border-clay-500'
-            }">${c === 'all' ? 'All Topics' : Cartify.escapeHtml(c)}</button>`
+            }">${c === 'all' ? 'All Topics' : SoraShilp.escapeHtml(c)}</button>`
           )
           .join('');
         pillsEl.querySelectorAll('[data-bcat]').forEach((b) =>
@@ -89,7 +89,7 @@
         const params = new URLSearchParams();
         if (activeCat !== 'all') params.set('category', activeCat);
         if (searchEl.value.trim()) params.set('search', searchEl.value.trim());
-        const res = await Cartify.api(`/api/blogs?${params.toString()}`);
+        const res = await SoraShilp.api(`/api/blogs?${params.toString()}`);
         const blogs = res.blogs || [];
 
         if (!blogs.length) {
@@ -102,19 +102,19 @@
             (b) => `
           <article class="card group overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl">
             <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" class="block aspect-[16/10] overflow-hidden bg-stone-100 dark:bg-stone-800">
-              <img src="${Cartify.escapeHtml(b.cover_image)}" alt="${Cartify.escapeHtml(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src="${SoraShilp.escapeHtml(b.cover_image)}" alt="${SoraShilp.escapeHtml(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </a>
             <div class="p-6 flex-1 flex flex-col">
               <div class="flex items-center justify-between text-xs mb-2.5">
-                <span class="badge bg-clay-100 dark:bg-amber-900/40 text-clay-800 dark:text-amber-300">${Cartify.escapeHtml(b.category)}</span>
-                <span class="text-stone-500">${Cartify.escapeHtml(b.reading_time)}</span>
+                <span class="badge bg-clay-100 dark:bg-amber-900/40 text-clay-800 dark:text-amber-300">${SoraShilp.escapeHtml(b.category)}</span>
+                <span class="text-stone-500">${SoraShilp.escapeHtml(b.reading_time)}</span>
               </div>
               <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white leading-snug group-hover:text-clay-700 dark:group-hover:text-amber-400 transition">
-                <a href="/blog.html?slug=${encodeURIComponent(b.slug)}">${Cartify.escapeHtml(b.title)}</a>
+                <a href="/blog.html?slug=${encodeURIComponent(b.slug)}">${SoraShilp.escapeHtml(b.title)}</a>
               </h2>
-              <p class="text-sm text-stone-600 dark:text-stone-400 mt-3 leading-relaxed flex-1">${Cartify.escapeHtml(b.excerpt)}</p>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-3 leading-relaxed flex-1">${SoraShilp.escapeHtml(b.excerpt)}</p>
               <div class="flex items-center justify-between mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 text-xs">
-                <span class="text-stone-500">${Cartify.escapeHtml(b.author)}</span>
+                <span class="text-stone-500">${SoraShilp.escapeHtml(b.author)}</span>
                 <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" class="font-bold text-clay-700 dark:text-amber-400 hover:underline">Read Full Guide →</a>
               </div>
             </div>

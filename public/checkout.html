@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checkout & Shopping Cart | Cartify Handicrafts</title>
-  <meta name="description" content="Complete your handcrafted Cartify order with saved delivery addresses, gift wrap personalization, coupon discounts, and secure checkout." />
+  <title>Checkout & Shopping Cart | SoraShilp Handicrafts</title>
+  <meta name="description" content="Complete your handcrafted SoraShilp order with saved delivery addresses, gift wrap personalization, coupon discounts, and secure checkout." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/images/logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body class="min-h-screen flex flex-col">
-  <div id="cartify-navbar"></div>
+  <div id="sorashilp-navbar"></div>
 
   <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
     <div class="mb-8">
@@ -120,7 +120,7 @@
     </div>
   </main>
 
-  <div id="cartify-footer"></div>
+  <div id="sorashilp-footer"></div>
   <script src="/js/app.js"></script>
   <script>
     (function () {
@@ -135,7 +135,7 @@
       const inlineForm = document.getElementById('inline-addr-form');
 
       function renderCart() {
-        const items = Cartify.state.cart || [];
+        const items = SoraShilp.state.cart || [];
         if (!items.length) {
           cartEl.innerHTML = `<div class="text-center py-8 text-stone-500">Your cart is empty. <a href="/" class="font-semibold text-clay-700 dark:text-amber-400 underline">Browse crafts →</a></div>`;
           updateTotals();
@@ -146,67 +146,67 @@
             (it) => `
           <div class="rounded-2xl border border-stone-200 dark:border-stone-800 p-4 space-y-3">
             <div class="flex gap-3.5 items-start">
-              <img src="${Cartify.escapeHtml(it.image_url)}" alt="${Cartify.escapeHtml(it.name)}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+              <img src="${SoraShilp.escapeHtml(it.image_url)}" alt="${SoraShilp.escapeHtml(it.name)}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
               <div class="flex-1 min-w-0">
                 <div class="flex justify-between gap-2">
-                  <a href="/product.html?slug=${encodeURIComponent(it.slug || '')}" class="font-semibold text-stone-900 dark:text-white hover:text-clay-700 truncate">${Cartify.escapeHtml(it.name)}</a>
-                  <button type="button" data-ck-rm="${Cartify.escapeHtml(it.id)}" class="text-xs text-red-500 hover:underline shrink-0">Remove</button>
+                  <a href="/product.html?slug=${encodeURIComponent(it.slug || '')}" class="font-semibold text-stone-900 dark:text-white hover:text-clay-700 truncate">${SoraShilp.escapeHtml(it.name)}</a>
+                  <button type="button" data-ck-rm="${SoraShilp.escapeHtml(it.id)}" class="text-xs text-red-500 hover:underline shrink-0">Remove</button>
                 </div>
-                <p class="text-xs text-stone-500 mt-0.5">${Cartify.formatINR(it.price)} each</p>
+                <p class="text-xs text-stone-500 mt-0.5">${SoraShilp.formatINR(it.price)} each</p>
                 <div class="flex items-center justify-between mt-2">
                   <div class="inline-flex items-center rounded-full border border-stone-300 dark:border-stone-700 overflow-hidden">
-                    <button type="button" data-ck-dec="${Cartify.escapeHtml(it.id)}" class="px-2.5 py-0.5 hover:bg-stone-100 dark:hover:bg-stone-800">−</button>
+                    <button type="button" data-ck-dec="${SoraShilp.escapeHtml(it.id)}" class="px-2.5 py-0.5 hover:bg-stone-100 dark:hover:bg-stone-800">−</button>
                     <span class="px-2.5 text-xs font-bold">${it.quantity}</span>
-                    <button type="button" data-ck-inc="${Cartify.escapeHtml(it.id)}" class="px-2.5 py-0.5 hover:bg-stone-100 dark:hover:bg-stone-800">+</button>
+                    <button type="button" data-ck-inc="${SoraShilp.escapeHtml(it.id)}" class="px-2.5 py-0.5 hover:bg-stone-100 dark:hover:bg-stone-800">+</button>
                   </div>
-                  <span class="font-bold text-stone-900 dark:text-white">${Cartify.formatINR(it.price * it.quantity)}</span>
+                  <span class="font-bold text-stone-900 dark:text-white">${SoraShilp.formatINR(it.price * it.quantity)}</span>
                 </div>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 gap-2.5 pt-2 border-t border-stone-100 dark:border-stone-800">
               <label class="sm:col-span-2 flex items-center gap-2 text-xs cursor-pointer">
-                <input type="checkbox" data-ck-wrap="${Cartify.escapeHtml(it.id)}" ${it.gift_wrap ? 'checked' : ''} class="accent-clay-700" />
+                <input type="checkbox" data-ck-wrap="${SoraShilp.escapeHtml(it.id)}" ${it.gift_wrap ? 'checked' : ''} class="accent-clay-700" />
                 <span>🎁 Gift Wrap & Card (+₹99/unit)</span>
               </label>
-              <input type="text" data-ck-gmsg="${Cartify.escapeHtml(it.id)}" value="${Cartify.escapeHtml(it.gift_message || '')}" placeholder="Gift card message (optional)" class="input-field py-1.5 text-xs" />
-              <input type="text" data-ck-pnote="${Cartify.escapeHtml(it.id)}" value="${Cartify.escapeHtml(it.personalization_note || '')}" placeholder="Personalization note (optional)" class="input-field py-1.5 text-xs" />
+              <input type="text" data-ck-gmsg="${SoraShilp.escapeHtml(it.id)}" value="${SoraShilp.escapeHtml(it.gift_message || '')}" placeholder="Gift card message (optional)" class="input-field py-1.5 text-xs" />
+              <input type="text" data-ck-pnote="${SoraShilp.escapeHtml(it.id)}" value="${SoraShilp.escapeHtml(it.personalization_note || '')}" placeholder="Personalization note (optional)" class="input-field py-1.5 text-xs" />
             </div>
           </div>`
           )
           .join('');
 
         cartEl.querySelectorAll('[data-ck-rm]').forEach((b) =>
-          b.addEventListener('click', () => Cartify.removeCartItem(b.dataset.ckRm))
+          b.addEventListener('click', () => SoraShilp.removeCartItem(b.dataset.ckRm))
         );
         cartEl.querySelectorAll('[data-ck-dec]').forEach((b) =>
           b.addEventListener('click', () => {
-            const it = Cartify.state.cart.find((i) => String(i.id) === b.dataset.ckDec);
+            const it = SoraShilp.state.cart.find((i) => String(i.id) === b.dataset.ckDec);
             if (!it) return;
-            if (it.quantity <= 1) Cartify.removeCartItem(it.id);
-            else Cartify.updateCartItem(it.id, { quantity: it.quantity - 1 });
+            if (it.quantity <= 1) SoraShilp.removeCartItem(it.id);
+            else SoraShilp.updateCartItem(it.id, { quantity: it.quantity - 1 });
           })
         );
         cartEl.querySelectorAll('[data-ck-inc]').forEach((b) =>
           b.addEventListener('click', () => {
-            const it = Cartify.state.cart.find((i) => String(i.id) === b.dataset.ckInc);
+            const it = SoraShilp.state.cart.find((i) => String(i.id) === b.dataset.ckInc);
             if (!it) return;
-            Cartify.updateCartItem(it.id, { quantity: it.quantity + 1 });
+            SoraShilp.updateCartItem(it.id, { quantity: it.quantity + 1 });
           })
         );
         cartEl.querySelectorAll('[data-ck-wrap]').forEach((cb) =>
-          cb.addEventListener('change', () => Cartify.updateCartItem(cb.dataset.ckWrap, { gift_wrap: cb.checked ? 1 : 0, is_gift: cb.checked ? 1 : 0 }))
+          cb.addEventListener('change', () => SoraShilp.updateCartItem(cb.dataset.ckWrap, { gift_wrap: cb.checked ? 1 : 0, is_gift: cb.checked ? 1 : 0 }))
         );
         cartEl.querySelectorAll('[data-ck-gmsg]').forEach((inp) =>
-          inp.addEventListener('change', () => Cartify.updateCartItem(inp.dataset.ckGmsg, { gift_message: inp.value, is_gift: inp.value.trim() ? 1 : 0 }))
+          inp.addEventListener('change', () => SoraShilp.updateCartItem(inp.dataset.ckGmsg, { gift_message: inp.value, is_gift: inp.value.trim() ? 1 : 0 }))
         );
         cartEl.querySelectorAll('[data-ck-pnote]').forEach((inp) =>
-          inp.addEventListener('change', () => Cartify.updateCartItem(inp.dataset.ckPnote, { personalization_note: inp.value }))
+          inp.addEventListener('change', () => SoraShilp.updateCartItem(inp.dataset.ckPnote, { personalization_note: inp.value }))
         );
         updateTotals();
       }
 
       async function loadAddresses() {
-        if (!Cartify.state.user) {
+        if (!SoraShilp.state.user) {
           authNotice.classList.remove('hidden');
           addAddrBtn.classList.add('hidden');
           addrEl.innerHTML = '';
@@ -214,7 +214,7 @@
         }
         authNotice.classList.add('hidden');
         addAddrBtn.classList.remove('hidden');
-        const res = await Cartify.api('/api/addresses');
+        const res = await SoraShilp.api('/api/addresses');
         addresses = res.addresses || [];
         if (addresses.length && !selectedAddressId) {
           const def = addresses.find((a) => a.is_default) || addresses[0];
@@ -236,12 +236,12 @@
             <input type="radio" name="selected_address" value="${a.id}" ${selectedAddressId === a.id ? 'checked' : ''} class="mt-1 accent-clay-700 dark:accent-amber-500" />
             <div class="text-sm flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-stone-900 dark:text-white">${Cartify.escapeHtml(a.recipient_name)}</span>
-                <span class="badge bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-[10px]">${Cartify.escapeHtml(a.label)}</span>
+                <span class="font-bold text-stone-900 dark:text-white">${SoraShilp.escapeHtml(a.recipient_name)}</span>
+                <span class="badge bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-[10px]">${SoraShilp.escapeHtml(a.label)}</span>
                 ${a.is_default ? `<span class="badge bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px]">Default</span>` : ''}
               </div>
-              <p class="text-stone-600 dark:text-stone-400 mt-0.5">${Cartify.escapeHtml(a.line1)}${a.line2 ? ', ' + Cartify.escapeHtml(a.line2) : ''}, ${Cartify.escapeHtml(a.city)}, ${Cartify.escapeHtml(a.state)} - ${Cartify.escapeHtml(a.pincode)}</p>
-              <p class="text-xs text-stone-500 mt-0.5">Phone: ${Cartify.escapeHtml(a.contact_no)}</p>
+              <p class="text-stone-600 dark:text-stone-400 mt-0.5">${SoraShilp.escapeHtml(a.line1)}${a.line2 ? ', ' + SoraShilp.escapeHtml(a.line2) : ''}, ${SoraShilp.escapeHtml(a.city)}, ${SoraShilp.escapeHtml(a.state)} - ${SoraShilp.escapeHtml(a.pincode)}</p>
+              <p class="text-xs text-stone-500 mt-0.5">Phone: ${SoraShilp.escapeHtml(a.contact_no)}</p>
             </div>
           </label>`
           )
@@ -255,45 +255,45 @@
       }
 
       function updateTotals() {
-        const totals = Cartify.getCartTotals();
+        const totals = SoraShilp.getCartTotals();
         const discountAmt = appliedCoupon ? Math.min(appliedCoupon.discountAmount, totals.subtotal) : 0;
         const afterDisc = Math.max(0, totals.subtotal - discountAmt);
         const shipping = totals.subtotal === 0 ? 0 : afterDisc >= 1499 ? 0 : 79;
         const grand = afterDisc + totals.giftWrapFee + shipping;
 
-        document.getElementById('sum-subtotal').textContent = Cartify.formatINR(totals.subtotal);
+        document.getElementById('sum-subtotal').textContent = SoraShilp.formatINR(totals.subtotal);
         const dRow = document.getElementById('sum-discount-row');
         if (discountAmt > 0 && appliedCoupon) {
           dRow.classList.remove('hidden');
           document.getElementById('sum-discount-code').textContent = appliedCoupon.code;
-          document.getElementById('sum-discount').textContent = `−${Cartify.formatINR(discountAmt)}`;
+          document.getElementById('sum-discount').textContent = `−${SoraShilp.formatINR(discountAmt)}`;
         } else {
           dRow.classList.add('hidden');
         }
         const gRow = document.getElementById('sum-gift-row');
         if (totals.giftWrapFee > 0) {
           gRow.classList.remove('hidden');
-          document.getElementById('sum-gift').textContent = Cartify.formatINR(totals.giftWrapFee);
+          document.getElementById('sum-gift').textContent = SoraShilp.formatINR(totals.giftWrapFee);
         } else {
           gRow.classList.add('hidden');
         }
-        document.getElementById('sum-shipping').textContent = shipping === 0 ? 'Free' : Cartify.formatINR(shipping);
-        document.getElementById('sum-total').textContent = Cartify.formatINR(grand);
+        document.getElementById('sum-shipping').textContent = shipping === 0 ? 'Free' : SoraShilp.formatINR(shipping);
+        document.getElementById('sum-total').textContent = SoraShilp.formatINR(grand);
       }
 
       document.getElementById('apply-coupon-btn').addEventListener('click', async () => {
         const code = document.getElementById('coupon-input').value.trim().toUpperCase();
         const msgEl = document.getElementById('coupon-msg');
-        const { subtotal } = Cartify.getCartTotals();
+        const { subtotal } = SoraShilp.getCartTotals();
         if (!code) return;
         try {
-          const res = await Cartify.api('/api/discounts/validate', {
+          const res = await SoraShilp.api('/api/discounts/validate', {
             method: 'POST',
             body: JSON.stringify({ code, subtotal }),
           });
           appliedCoupon = res;
           msgEl.className = 'text-xs text-emerald-700 dark:text-emerald-400 font-medium';
-          msgEl.textContent = `Applied ${res.code}! Saved ${Cartify.formatINR(res.discountAmount)}.`;
+          msgEl.textContent = `Applied ${res.code}! Saved ${SoraShilp.formatINR(res.discountAmount)}.`;
           updateTotals();
         } catch (err) {
           appliedCoupon = null;
@@ -311,29 +311,29 @@
         const payload = Object.fromEntries(new FormData(inlineForm).entries());
         payload.is_default = true;
         try {
-          const res = await Cartify.api('/api/addresses', { method: 'POST', body: JSON.stringify(payload) });
+          const res = await SoraShilp.api('/api/addresses', { method: 'POST', body: JSON.stringify(payload) });
           selectedAddressId = res.address.id;
           inlineForm.reset();
           inlineForm.classList.add('hidden');
-          Cartify.toast('Delivery address saved & selected');
+          SoraShilp.toast('Delivery address saved & selected');
           loadAddresses();
         } catch (err) {
-          Cartify.toast(err.message, 'error');
+          SoraShilp.toast(err.message, 'error');
         }
       });
 
       document.getElementById('place-order-btn').addEventListener('click', async () => {
-        if (!Cartify.state.user) {
-          Cartify.toast('Please sign in first to place your order.', 'info');
+        if (!SoraShilp.state.user) {
+          SoraShilp.toast('Please sign in first to place your order.', 'info');
           window.location.href = '/account.html?redirect=/checkout.html';
           return;
         }
-        if (!Cartify.state.cart.length) {
-          Cartify.toast('Your cart is empty.', 'error');
+        if (!SoraShilp.state.cart.length) {
+          SoraShilp.toast('Your cart is empty.', 'error');
           return;
         }
         if (!selectedAddressId) {
-          Cartify.toast('Please select or add a delivery address.', 'error');
+          SoraShilp.toast('Please select or add a delivery address.', 'error');
           return;
         }
         const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
@@ -343,7 +343,7 @@
         btn.disabled = true;
         btn.textContent = 'Confirming Order…';
         try {
-          const res = await Cartify.api('/api/orders', {
+          const res = await SoraShilp.api('/api/orders', {
             method: 'POST',
             body: JSON.stringify({
               address_id: selectedAddressId,
@@ -352,24 +352,24 @@
               order_gift_note: orderGiftNote,
             }),
           });
-          await Cartify.refreshCart();
+          await SoraShilp.refreshCart();
           document.getElementById('checkout-content').classList.add('hidden');
           document.getElementById('order-success').classList.remove('hidden');
           document.getElementById('success-order-num').textContent = res.order.order_number;
-          document.getElementById('success-order-total').textContent = Cartify.formatINR(res.order.total);
-          Cartify.toast(res.message);
+          document.getElementById('success-order-total').textContent = SoraShilp.formatINR(res.order.total);
+          SoraShilp.toast(res.message);
         } catch (err) {
-          Cartify.toast(err.message, 'error');
+          SoraShilp.toast(err.message, 'error');
           btn.disabled = false;
           btn.textContent = 'Place Order Now';
         }
       });
 
-      document.addEventListener('cartify:ready', () => {
+      document.addEventListener('sorashilp:ready', () => {
         renderCart();
         loadAddresses();
       });
-      document.addEventListener('cartify:cart-updated', renderCart);
+      document.addEventListener('sorashilp:cart-updated', renderCart);
     })();
   </script>
 </body>

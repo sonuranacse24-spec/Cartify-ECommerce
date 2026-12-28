@@ -1,32 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Account — Orders, Wishlist & Addresses | Cartify</title>
-  <meta name="description" content="Sign in or register on Cartify to manage your order history, self-service cancellations, saved craft wishlist, and multiple delivery addresses." />
+  <title>My Account — Orders, Wishlist & Addresses | SoraShilp</title>
+  <meta name="description"
+    content="Sign in or register on SoraShilp to manage your order history, self-service cancellations, saved craft wishlist, and multiple delivery addresses." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/images/logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
+
 <body class="min-h-screen flex flex-col">
-  <div id="cartify-navbar"></div>
+  <div id="sorashilp-navbar"></div>
 
   <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
     <!-- Guest Auth Section -->
     <section id="auth-view" class="hidden max-w-lg mx-auto card p-7 sm:p-9 space-y-6 animate-fade-up">
       <div class="text-center space-y-2">
-        <img src="/images/logo.png" alt="Cartify logo" class="w-12 h-12 brand-logo mx-auto" />
-        <h1 class="font-serif text-3xl font-bold text-stone-900 dark:text-white">Welcome to Cartify</h1>
+        <img src="/images/logo.png" alt="SoraShilp logo" class="w-12 h-12 brand-logo mx-auto" />
+        <h1 class="font-serif text-3xl font-bold text-stone-900 dark:text-white">Welcome to SoraShilp</h1>
         <p class="text-sm text-stone-500 dark:text-stone-400">Track orders, save crafts & manage delivery addresses.</p>
       </div>
 
       <div class="grid grid-cols-2 rounded-full bg-stone-100 dark:bg-stone-800 p-1">
-        <button type="button" id="tab-login" class="rounded-full py-2 text-sm font-semibold bg-white dark:bg-stone-950 shadow transition">Sign In</button>
-        <button type="button" id="tab-register" class="rounded-full py-2 text-sm font-semibold text-stone-500 transition">Create Account</button>
+        <button type="button" id="tab-login"
+          class="rounded-full py-2 text-sm font-semibold bg-white dark:bg-stone-950 shadow transition">Sign In</button>
+        <button type="button" id="tab-register"
+          class="rounded-full py-2 text-sm font-semibold text-stone-500 transition">Create Account</button>
       </div>
 
       <form id="login-form" class="space-y-4">
@@ -40,8 +47,10 @@
         </div>
         <button type="submit" class="btn-primary w-full">Sign In</button>
         <p class="text-xs text-center text-stone-500 pt-1">
-          Demo customer: <span class="font-mono">aarav.mehta@example.com</span> / <span class="font-mono">Demo@1234</span><br/>
-          Administrator? <a href="/admin.html" class="underline text-clay-700 dark:text-amber-400">Use Admin OTP Console →</a>
+          Demo customer: <span class="font-mono">aarav.mehta@example.com</span> / <span
+            class="font-mono">Demo@1234</span><br />
+          Administrator? <a href="/admin.html" class="underline text-clay-700 dark:text-amber-400">Use Admin OTP Console
+            →</a>
         </p>
       </form>
 
@@ -55,16 +64,22 @@
           <input type="email" name="email" required placeholder="priya@example.com" class="input-field" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Contact No. (Max 10 Digits)</label>
-          <input type="tel" name="contact_no" required maxlength="10" inputmode="numeric" pattern="\d{10}" placeholder="9876543210" class="input-field" />
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Contact No. (Max 10
+            Digits)</label>
+          <input type="tel" name="contact_no" required maxlength="10" inputmode="numeric" pattern="\d{10}"
+            placeholder="9876543210" class="input-field" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Primary Delivery Address</label>
-          <textarea name="address" rows="2" required placeholder="House no, Street, City, State, PIN" class="input-field"></textarea>
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Primary Delivery
+            Address</label>
+          <textarea name="address" rows="2" required placeholder="House no, Street, City, State, PIN"
+            class="input-field"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Password (Stored as SHA-1 hash)</label>
-          <input type="password" name="password" minlength="6" required placeholder="Min 6 characters" class="input-field" />
+          <label class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Password (Stored as SHA-1
+            hash)</label>
+          <input type="password" name="password" minlength="6" required placeholder="Min 6 characters"
+            class="input-field" />
         </div>
         <button type="submit" class="btn-primary w-full">Create My Account</button>
       </form>
@@ -74,22 +89,30 @@
     <section id="portal-view" class="hidden space-y-8">
       <div class="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-clay-700 dark:text-amber-400">Customer Portal</p>
-          <h1 id="portal-greeting" class="font-serif text-3xl font-bold text-stone-900 dark:text-white mt-0.5">Hello!</h1>
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-clay-700 dark:text-amber-400">Customer Portal
+          </p>
+          <h1 id="portal-greeting" class="font-serif text-3xl font-bold text-stone-900 dark:text-white mt-0.5">Hello!
+          </h1>
           <p id="portal-meta" class="text-sm text-stone-500 mt-0.5"></p>
         </div>
         <div class="flex flex-wrap gap-2.5">
           <a href="/admin.html" id="portal-admin-btn" class="hidden btn-secondary text-sm">Open Admin Console</a>
-          <button type="button" id="logout-btn" class="btn-secondary text-sm text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/50">Sign Out</button>
+          <button type="button" id="logout-btn"
+            class="btn-secondary text-sm text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/50">Sign
+            Out</button>
         </div>
       </div>
 
       <!-- Navigation Tabs -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-ptab="orders" class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">📦 Order History</button>
-        <button type="button" data-ptab="wishlist" class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">❤️ Saved Crafts</button>
-        <button type="button" data-ptab="addresses" class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">📍 Address Book</button>
-        <button type="button" data-ptab="profile" class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">👤 Profile</button>
+        <button type="button" data-ptab="orders"
+          class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">📦 Order History</button>
+        <button type="button" data-ptab="wishlist"
+          class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">❤️ Saved Crafts</button>
+        <button type="button" data-ptab="addresses"
+          class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">📍 Address Book</button>
+        <button type="button" data-ptab="profile"
+          class="ptab-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">👤 Profile</button>
       </div>
 
       <!-- Orders Tab -->
@@ -107,8 +130,10 @@
           <form id="address-form" class="grid sm:grid-cols-2 gap-3.5">
             <input name="label" placeholder="Label (Home, Work, Parents…)" value="Home" class="input-field" required />
             <input name="recipient_name" placeholder="Recipient Full Name" class="input-field" required />
-            <input name="contact_no" placeholder="10-digit Contact No." maxlength="10" inputmode="numeric" pattern="\d{10}" class="input-field" required />
-            <input name="pincode" placeholder="PIN / Postal Code" maxlength="6" inputmode="numeric" class="input-field" required />
+            <input name="contact_no" placeholder="10-digit Contact No." maxlength="10" inputmode="numeric"
+              pattern="\d{10}" class="input-field" required />
+            <input name="pincode" placeholder="PIN / Postal Code" maxlength="6" inputmode="numeric" class="input-field"
+              required />
             <input name="line1" placeholder="Flat / House No., Street" class="input-field sm:col-span-2" required />
             <input name="line2" placeholder="Landmark / Area (Optional)" class="input-field sm:col-span-2" />
             <input name="city" placeholder="City" class="input-field" required />
@@ -139,7 +164,8 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-stone-500 mb-1">Contact No. (10 digits)</label>
-              <input type="tel" name="contact_no" maxlength="10" inputmode="numeric" pattern="\d{10}" required class="input-field" />
+              <input type="tel" name="contact_no" maxlength="10" inputmode="numeric" pattern="\d{10}" required
+                class="input-field" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-stone-500 mb-1">Default Address</label>
@@ -152,7 +178,7 @@
     </section>
   </main>
 
-  <div id="cartify-footer"></div>
+  <div id="sorashilp-footer"></div>
   <script src="/js/app.js"></script>
   <script>
     (function () {
@@ -191,13 +217,13 @@
         e.preventDefault();
         const data = Object.fromEntries(new FormData(loginForm).entries());
         try {
-          const res = await Cartify.api('/api/auth/login', { method: 'POST', body: JSON.stringify(data) });
-          Cartify.setStoredToken(res.token);
-          Cartify.toast(`Welcome back, ${res.user.name}!`);
+          const res = await SoraShilp.api('/api/auth/login', { method: 'POST', body: JSON.stringify(data) });
+          SoraShilp.setStoredToken(res.token);
+          SoraShilp.toast(`Welcome back, ${res.user.name}!`);
           if (redirectTo) window.location.href = redirectTo;
-          else await Cartify.loadSession();
+          else await SoraShilp.loadSession();
         } catch (err) {
-          Cartify.toast(err.message, 'error');
+          SoraShilp.toast(err.message, 'error');
           if (err.data && err.data.requireAdminOtp) {
             setTimeout(() => (window.location.href = '/admin.html'), 900);
           }
@@ -208,17 +234,17 @@
         e.preventDefault();
         const data = Object.fromEntries(new FormData(regForm).entries());
         try {
-          const res = await Cartify.api('/api/auth/register', { method: 'POST', body: JSON.stringify(data) });
-          Cartify.setStoredToken(res.token);
-          Cartify.toast(res.message);
+          const res = await SoraShilp.api('/api/auth/register', { method: 'POST', body: JSON.stringify(data) });
+          SoraShilp.setStoredToken(res.token);
+          SoraShilp.toast(res.message);
           if (redirectTo) window.location.href = redirectTo;
-          else await Cartify.loadSession();
+          else await SoraShilp.loadSession();
         } catch (err) {
-          Cartify.toast(err.message, 'error');
+          SoraShilp.toast(err.message, 'error');
         }
       });
 
-      document.getElementById('logout-btn').addEventListener('click', () => Cartify.logout('/'));
+      document.getElementById('logout-btn').addEventListener('click', () => SoraShilp.logout('/'));
 
       // Portal tabs
       function switchTab(tab) {
@@ -226,11 +252,10 @@
         document.getElementById(`panel-${tab}`)?.classList.remove('hidden');
         document.querySelectorAll('.ptab-btn').forEach((btn) => {
           const active = btn.dataset.ptab === tab;
-          btn.className = `ptab-btn shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold border transition ${
-            active
+          btn.className = `ptab-btn shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold border transition ${active
               ? 'bg-stone-900 text-white border-stone-900 dark:bg-amber-500 dark:text-stone-950 dark:border-amber-500 shadow'
               : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-300 dark:border-stone-700 hover:border-clay-500'
-          }`;
+            }`;
         });
         if (tab === 'orders') loadOrders();
         if (tab === 'wishlist') loadWishlist();
@@ -254,7 +279,7 @@
 
       async function loadOrders() {
         const el = document.getElementById('panel-orders');
-        const res = await Cartify.api('/api/orders');
+        const res = await SoraShilp.api('/api/orders');
         const orders = res.orders || [];
         if (!orders.length) {
           el.innerHTML = `<div class="card p-10 text-center text-stone-500">You haven't placed any orders yet. <a href="/" class="text-clay-700 dark:text-amber-400 font-semibold underline">Start exploring crafts →</a></div>`;
@@ -268,37 +293,37 @@
             <article class="card p-5 sm:p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-3.5">
                 <div>
-                  <span class="font-mono font-bold text-stone-900 dark:text-white">${Cartify.escapeHtml(o.order_number)}</span>
+                  <span class="font-mono font-bold text-stone-900 dark:text-white">${SoraShilp.escapeHtml(o.order_number)}</span>
                   <span class="text-xs text-stone-500 ml-2">${new Date(o.created_at + 'Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                 </div>
                 <div class="flex items-center gap-2.5">
-                  <span class="badge ${STATUS_STYLES[o.status] || ''}">${Cartify.escapeHtml(o.status)}</span>
-                  <span class="font-bold text-lg text-stone-900 dark:text-white">${Cartify.formatINR(o.total)}</span>
+                  <span class="badge ${STATUS_STYLES[o.status] || ''}">${SoraShilp.escapeHtml(o.status)}</span>
+                  <span class="font-bold text-lg text-stone-900 dark:text-white">${SoraShilp.formatINR(o.total)}</span>
                 </div>
               </div>
 
               <div class="space-y-2.5">
                 ${(o.items || [])
-                  .map(
-                    (it) => `
+                .map(
+                  (it) => `
                   <div class="flex items-center gap-3">
-                    <img src="${Cartify.escapeHtml(it.product_image || '/images/prod-terracotta.jpg')}" alt="${Cartify.escapeHtml(it.product_name)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                    <img src="${SoraShilp.escapeHtml(it.product_image || '/images/prod-terracotta.jpg')}" alt="${SoraShilp.escapeHtml(it.product_name)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
                     <div class="flex-1 min-w-0 text-sm">
-                      <p class="font-semibold text-stone-900 dark:text-white truncate">${Cartify.escapeHtml(it.product_name)} × ${it.quantity}</p>
-                      ${it.gift_message ? `<p class="text-xs text-clay-700 dark:text-amber-300">🎁 "${Cartify.escapeHtml(it.gift_message)}"</p>` : ''}
-                      ${it.personalization_note ? `<p class="text-xs text-stone-500">Note: ${Cartify.escapeHtml(it.personalization_note)}</p>` : ''}
+                      <p class="font-semibold text-stone-900 dark:text-white truncate">${SoraShilp.escapeHtml(it.product_name)} × ${it.quantity}</p>
+                      ${it.gift_message ? `<p class="text-xs text-clay-700 dark:text-amber-300">🎁 "${SoraShilp.escapeHtml(it.gift_message)}"</p>` : ''}
+                      ${it.personalization_note ? `<p class="text-xs text-stone-500">Note: ${SoraShilp.escapeHtml(it.personalization_note)}</p>` : ''}
                     </div>
-                    <span class="text-sm font-semibold">${Cartify.formatINR(it.line_total)}</span>
+                    <span class="text-sm font-semibold">${SoraShilp.formatINR(it.line_total)}</span>
                   </div>`
-                  )
-                  .join('')}
+                )
+                .join('')}
               </div>
 
               <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 border-t border-stone-100 dark:border-stone-800 text-xs text-stone-500">
                 <div>
-                  <p><strong class="text-stone-700 dark:text-stone-300">Deliver to:</strong> ${Cartify.escapeHtml(addr.recipient_name || o.customer_name)} — ${Cartify.escapeHtml(addr.line1 || '')}, ${Cartify.escapeHtml(addr.city || '')} ${Cartify.escapeHtml(addr.pincode || '')}</p>
-                  <p class="mt-0.5">Payment: ${Cartify.escapeHtml(o.payment_method)} (${Cartify.escapeHtml(o.payment_status)}) ${o.discount_code ? `• Coupon ${Cartify.escapeHtml(o.discount_code)} (−${Cartify.formatINR(o.discount_amount)})` : ''}</p>
-                  ${o.cancel_reason ? `<p class="mt-1 text-red-600 dark:text-red-400">Cancellation reason: ${Cartify.escapeHtml(o.cancel_reason)}</p>` : ''}
+                  <p><strong class="text-stone-700 dark:text-stone-300">Deliver to:</strong> ${SoraShilp.escapeHtml(addr.recipient_name || o.customer_name)} — ${SoraShilp.escapeHtml(addr.line1 || '')}, ${SoraShilp.escapeHtml(addr.city || '')} ${SoraShilp.escapeHtml(addr.pincode || '')}</p>
+                  <p class="mt-0.5">Payment: ${SoraShilp.escapeHtml(o.payment_method)} (${SoraShilp.escapeHtml(o.payment_status)}) ${o.discount_code ? `• Coupon ${SoraShilp.escapeHtml(o.discount_code)} (−${SoraShilp.formatINR(o.discount_amount)})` : ''}</p>
+                  ${o.cancel_reason ? `<p class="mt-1 text-red-600 dark:text-red-400">Cancellation reason: ${SoraShilp.escapeHtml(o.cancel_reason)}</p>` : ''}
                 </div>
                 ${canCancel ? `<button type="button" data-cancel-order="${o.id}" class="btn-secondary text-xs py-1.5 px-4 text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/60 shrink-0">Cancel Order</button>` : ''}
               </div>
@@ -311,14 +336,14 @@
             const reason = prompt('Please share a quick reason for cancellation (optional):', 'Ordered by mistake');
             if (reason === null) return;
             try {
-              const res = await Cartify.api(`/api/orders/${btn.dataset.cancelOrder}/cancel`, {
+              const res = await SoraShilp.api(`/api/orders/${btn.dataset.cancelOrder}/cancel`, {
                 method: 'POST',
                 body: JSON.stringify({ reason }),
               });
-              Cartify.toast(res.message);
+              SoraShilp.toast(res.message);
               loadOrders();
             } catch (err) {
-              Cartify.toast(err.message, 'error');
+              SoraShilp.toast(err.message, 'error');
             }
           })
         );
@@ -326,20 +351,20 @@
 
       async function loadWishlist() {
         const grid = document.getElementById('wishlist-grid');
-        const res = await Cartify.api('/api/wishlist');
+        const res = await SoraShilp.api('/api/wishlist');
         const items = res.items || [];
         if (!items.length) {
           grid.innerHTML = `<div class="col-span-full card p-10 text-center text-stone-500">No saved crafts yet. Tap the heart icon on any item!</div>`;
           return;
         }
         const map = new Map(items.map((i) => [i.id, i]));
-        grid.innerHTML = items.map((i) => Cartify.productCardHTML(i)).join('');
-        Cartify.bindProductCardEvents(grid, map);
+        grid.innerHTML = items.map((i) => SoraShilp.productCardHTML(i)).join('');
+        SoraShilp.bindProductCardEvents(grid, map);
       }
 
       async function loadAddresses() {
         const list = document.getElementById('addresses-list');
-        const res = await Cartify.api('/api/addresses');
+        const res = await SoraShilp.api('/api/addresses');
         const addrs = res.addresses || [];
         if (!addrs.length) {
           list.innerHTML = `<p class="text-sm text-stone-500">No addresses saved yet.</p>`;
@@ -351,7 +376,7 @@
           <div class="card p-5 space-y-2 ${a.is_default ? 'border-clay-600 dark:border-amber-500' : ''}">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="font-bold text-stone-900 dark:text-white">${Cartify.escapeHtml(a.label)}</span>
+                <span class="font-bold text-stone-900 dark:text-white">${SoraShilp.escapeHtml(a.label)}</span>
                 ${a.is_default ? `<span class="badge bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px]">Default</span>` : ''}
               </div>
               <div class="flex gap-2">
@@ -359,23 +384,23 @@
                 <button type="button" data-addr-del="${a.id}" class="text-xs font-semibold text-red-500 hover:underline">Delete</button>
               </div>
             </div>
-            <p class="text-sm font-medium text-stone-800 dark:text-stone-200">${Cartify.escapeHtml(a.recipient_name)} • ${Cartify.escapeHtml(a.contact_no)}</p>
-            <p class="text-xs text-stone-500">${Cartify.escapeHtml(a.line1)}${a.line2 ? ', ' + Cartify.escapeHtml(a.line2) : ''}, ${Cartify.escapeHtml(a.city)}, ${Cartify.escapeHtml(a.state)} - ${Cartify.escapeHtml(a.pincode)}</p>
+            <p class="text-sm font-medium text-stone-800 dark:text-stone-200">${SoraShilp.escapeHtml(a.recipient_name)} • ${SoraShilp.escapeHtml(a.contact_no)}</p>
+            <p class="text-xs text-stone-500">${SoraShilp.escapeHtml(a.line1)}${a.line2 ? ', ' + SoraShilp.escapeHtml(a.line2) : ''}, ${SoraShilp.escapeHtml(a.city)}, ${SoraShilp.escapeHtml(a.state)} - ${SoraShilp.escapeHtml(a.pincode)}</p>
           </div>`
           )
           .join('');
         list.querySelectorAll('[data-addr-def]').forEach((b) =>
           b.addEventListener('click', async () => {
-            await Cartify.api(`/api/addresses/${b.dataset.addrDef}/default`, { method: 'PATCH' });
-            Cartify.toast('Default shipping address updated');
+            await SoraShilp.api(`/api/addresses/${b.dataset.addrDef}/default`, { method: 'PATCH' });
+            SoraShilp.toast('Default shipping address updated');
             loadAddresses();
           })
         );
         list.querySelectorAll('[data-addr-del]').forEach((b) =>
           b.addEventListener('click', async () => {
             if (!confirm('Remove this saved address?')) return;
-            await Cartify.api(`/api/addresses/${b.dataset.addrDel}`, { method: 'DELETE' });
-            Cartify.toast('Address deleted', 'info');
+            await SoraShilp.api(`/api/addresses/${b.dataset.addrDel}`, { method: 'DELETE' });
+            SoraShilp.toast('Address deleted', 'info');
             loadAddresses();
           })
         );
@@ -387,12 +412,12 @@
         const payload = Object.fromEntries(new FormData(form).entries());
         payload.is_default = form.is_default.checked;
         try {
-          await Cartify.api('/api/addresses', { method: 'POST', body: JSON.stringify(payload) });
+          await SoraShilp.api('/api/addresses', { method: 'POST', body: JSON.stringify(payload) });
           form.reset();
-          Cartify.toast('Delivery address saved');
+          SoraShilp.toast('Delivery address saved');
           loadAddresses();
         } catch (err) {
-          Cartify.toast(err.message, 'error');
+          SoraShilp.toast(err.message, 'error');
         }
       });
 
@@ -400,7 +425,7 @@
         e.preventDefault();
         const form = e.currentTarget;
         try {
-          const res = await Cartify.api('/api/auth/profile', {
+          const res = await SoraShilp.api('/api/auth/profile', {
             method: 'PUT',
             body: JSON.stringify({
               name: form.name.value,
@@ -408,16 +433,16 @@
               address: form.address.value,
             }),
           });
-          Cartify.state.user = res.user;
-          Cartify.toast(res.message);
+          SoraShilp.state.user = res.user;
+          SoraShilp.toast(res.message);
           renderView();
         } catch (err) {
-          Cartify.toast(err.message, 'error');
+          SoraShilp.toast(err.message, 'error');
         }
       });
 
       function renderView() {
-        const user = Cartify.state.user;
+        const user = SoraShilp.state.user;
         if (!user) {
           authView.classList.remove('hidden');
           portalView.classList.add('hidden');
@@ -439,11 +464,12 @@
         switchTab(['orders', 'wishlist', 'addresses', 'profile'].includes(hash) ? hash : 'orders');
       }
 
-      document.addEventListener('cartify:ready', renderView);
-      document.addEventListener('cartify:wishlist-updated', () => {
+      document.addEventListener('sorashilp:ready', renderView);
+      document.addEventListener('sorashilp:wishlist-updated', () => {
         if (!document.getElementById('panel-wishlist').classList.contains('hidden')) loadWishlist();
       });
     })();
   </script>
 </body>
+
 </html>

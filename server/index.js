@@ -175,7 +175,7 @@ function restoreOrderStock(orderId) {
 // Health Check (Render)
 // ---------------------------------------------------------------------------
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, service: 'cartify', timestamp: new Date().toISOString() });
+  res.json({ ok: true, service: 'sorashilp', timestamp: new Date().toISOString() });
 });
 
 // ---------------------------------------------------------------------------
@@ -295,7 +295,7 @@ app.post('/api/auth/register', (req, res) => {
   const user = db.get('SELECT * FROM users WHERE id = ?', [result]);
   const token = signToken({ sub: user.id, role: user.role, email: user.email });
   setSessionCookie(res, token);
-  res.status(201).json({ user: safeUser(user), token, message: 'Welcome to Cartify!' });
+  res.status(201).json({ user: safeUser(user), token, message: 'Welcome to SoraShilp!' });
 });
 
 app.post('/api/auth/login', (req, res) => {
@@ -606,7 +606,7 @@ app.post('/api/newsletter', (req, res) => {
   }
   const existing = db.get('SELECT id FROM newsletter_subscribers WHERE email = ?', [email]);
   if (existing) {
-    return res.json({ ok: true, message: 'You are already subscribed to Cartify stories & offers!' });
+    return res.json({ ok: true, message: 'You are already subscribed to SoraShilp stories & offers!' });
   }
   db.run('INSERT INTO newsletter_subscribers (email) VALUES (?)', [email]);
   res.status(201).json({ ok: true, message: 'Subscribed! Use code WELCOME200 for ₹200 off your first craft order.' });
@@ -800,7 +800,7 @@ app.post('/api/cart', requireAuth, (req, res) => {
     );
   }
 
-  res.status(201).json({ items: getUserCartItems(req.user.id), message: 'Added to your Cartify bag.' });
+  res.status(201).json({ items: getUserCartItems(req.user.id), message: 'Added to your SoraShilp bag.' });
 });
 
 app.put('/api/cart/:itemId', requireAuth, (req, res) => {
@@ -1202,7 +1202,7 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
   const shortDesc = String(req.body.short_desc || '').trim();
   const description = String(req.body.description || shortDesc).trim();
   const imageUrl = String(req.body.image_url || '/images/prod-terracotta.jpg').trim();
-  const artisanName = String(req.body.artisan_name || 'Cartify Artisan Guild').trim();
+  const artisanName = String(req.body.artisan_name || 'SoraShilp Artisan Guild').trim();
   const originRegion = String(req.body.origin_region || 'India').trim();
   const material = String(req.body.material || 'Natural Handcrafted Material').trim();
   const dimensions = String(req.body.dimensions || '').trim();
@@ -1397,7 +1397,7 @@ app.patch('/api/admin/orders/:id/status', requireAdmin, (req, res) => {
 app.post('/api/admin/orders', requireAdmin, (req, res) => {
   try {
     const customerName = String(req.body.customer_name || '').trim();
-    const customerEmail = String(req.body.customer_email || 'walkin@cartify.local').toLowerCase().trim();
+    const customerEmail = String(req.body.customer_email || 'walkin@sorashilp.local').toLowerCase().trim();
     const customerPhone = normalizeContactNo(req.body.customer_phone);
     const addressLine = String(req.body.address_line || '').trim();
     const city = String(req.body.city || '').trim();
@@ -1544,7 +1544,7 @@ app.use((err, _req, res, _next) => {
 db.initDatabase()
   .then(() => {
     app.listen(PORT, '0.0.0.0', () => {
-      console.log(`Cartify Handicrafts E-Commerce running at http://localhost:${PORT}`);
+      console.log(`SoraShilp Handicrafts E-Commerce running at http://localhost:${PORT}`);
       console.log(`SQLite database: ${db.DB_PATH}`);
     });
   })

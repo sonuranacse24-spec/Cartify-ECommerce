@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 
-const SESSION_SECRET = process.env.SESSION_SECRET || 'cartify-dev-secret-change-in-prod-2026';
-const SESSION_COOKIE_NAME = 'cartify_session';
+const SESSION_SECRET = process.env.SESSION_SECRET || 'sorashilp-dev-secret-change-in-prod-2026';
+const SESSION_COOKIE_NAME = 'sorashilp_session';
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 /**
@@ -135,7 +135,7 @@ function slugify(str) {
 function generateOrderNumber() {
   const datePart = new Date().toISOString().slice(2, 10).replace(/-/g, '');
   const rand = crypto.randomInt(1000, 9999);
-  return `CRT-${datePart}-${rand}`;
+  return `SRS-${datePart}-${rand}`;
 }
 
 module.exports = {
