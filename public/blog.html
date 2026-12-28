@@ -53,11 +53,22 @@
       const container = document.getElementById('article-container');
 
       function applySeo(blog) {
+        const siteBase = 'https://sorashilp.onrender.com';
+        const canonicalUrl = `${siteBase}/blog.html?slug=${encodeURIComponent(blog.slug)}`;
+        const absImg = blog.cover_image && blog.cover_image.startsWith('http') ? blog.cover_image : `${siteBase}${blog.cover_image}`;
         document.title = blog.meta_title || `${blog.title} | SoraShilp Blog`;
         const desc = document.querySelector('meta[name="description"]');
         if (desc) desc.setAttribute('content', blog.meta_description || blog.excerpt);
         const kw = document.querySelector('meta[name="keywords"]');
         if (kw) kw.setAttribute('content', blog.meta_keywords || '');
+
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+          canonical = document.createElement('link');
+          canonical.rel = 'canonical';
+          document.head.appendChild(canonical);
+        }
+        canonical.href = canonicalUrl;
 
         const existing = document.getElementById('blog-jsonld');
         if (existing) existing.remove();
@@ -68,8 +79,9 @@
           '@context': 'https://schema.org',
           '@type': 'BlogPosting',
           headline: blog.title,
+          url: canonicalUrl,
           description: blog.meta_description || blog.excerpt,
-          image: blog.cover_image,
+          image: absImg,
           author: { '@type': 'Organization', name: blog.author || 'SoraShilp Engineering Team' },
           publisher: { '@type': 'Organization', name: 'SoraShilp' },
           datePublished: blog.published_at,

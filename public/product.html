@@ -51,9 +51,20 @@
       let relatedMap = new Map();
 
       function injectProductSchema(p) {
+        const siteBase = 'https://sorashilp.onrender.com';
+        const canonicalUrl = `${siteBase}/product.html?slug=${encodeURIComponent(p.slug)}`;
+        const absImg = p.image_url && p.image_url.startsWith('http') ? p.image_url : `${siteBase}${p.image_url}`;
         document.title = `${p.name} — Handcrafted by ${p.artisan_name} | SoraShilp`;
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) metaDesc.setAttribute('content', `${p.short_desc} Handcrafted in ${p.origin_region}. Order on SoraShilp with custom gift wrap & personalization.`);
+
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+          canonical = document.createElement('link');
+          canonical.rel = 'canonical';
+          document.head.appendChild(canonical);
+        }
+        canonical.href = canonicalUrl;
 
         const existing = document.getElementById('product-jsonld');
         if (existing) existing.remove();
@@ -64,8 +75,9 @@
           '@context': 'https://schema.org',
           '@type': 'Product',
           name: p.name,
+          url: canonicalUrl,
           description: p.description,
-          image: p.image_url,
+          image: absImg,
           brand: { '@type': 'Brand', name: 'SoraShilp' },
           aggregateRating: {
             '@type': 'AggregateRating',
@@ -74,6 +86,7 @@
           },
           offers: {
             '@type': 'Offer',
+            url: canonicalUrl,
             priceCurrency: 'INR',
             price: String(p.price),
             availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',

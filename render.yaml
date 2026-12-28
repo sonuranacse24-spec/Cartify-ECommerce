@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sorashilp-handicrafts
+    name: sorashilp
     runtime: node
     plan: free
     buildCommand: npm install && npm run build
@@ -9,6 +9,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PUBLIC_URL
+        value: https://sorashilp.onrender.com
       - key: SESSION_SECRET
         generateValue: true
       - key: ADMIN_EMAIL
