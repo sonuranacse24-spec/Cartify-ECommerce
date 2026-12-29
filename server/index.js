@@ -1543,9 +1543,17 @@ app.use((err, _req, res, _next) => {
 // ---------------------------------------------------------------------------
 db.initDatabase()
   .then(() => {
-    app.listen(PORT, '0.0.0.0', () => {
+    const server = app.listen(PORT, '0.0.0.0', () => {
       console.log(`SoraShilp Handicrafts E-Commerce running at http://localhost:${PORT}`);
       console.log(`SQLite database: ${db.DB_PATH}`);
+    });
+    // Render recommends 120s timeouts on Node.js servers to prevent intermittent 502 Bad Gateway errors
+    server.keepAliveTimeout = 120 * 1000;
+    server.headersTimeout = 120 * 1000;
+
+    process.on('SIGTERM', () => {
+      try { db.saveDb(); } catch {}
+      server.close(() => process.exit(0));
     });
   })
   .catch((err) => {
